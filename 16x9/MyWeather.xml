@@ -16,7 +16,7 @@
 			<onfocus condition="String.IsEqual(Window(weather).Property(weather_page),maps) + String.IsEmpty(Window(weather).Property(Hourly.1.Time))">ClearProperty(weather_page,weather)</onfocus>
 			<onleft>SetProperty(MediaMenu,True,Home)</onleft>
 			<onleft>SetFocus(9050)</onleft>
-			<onright condition="Integer.IsGreater(Window(weather).Property(Locations),1)">Weather.LocationNext</onright>
+			<onright condition="Integer.IsGreater(Window(weather).Property(Locations),1) + String.IsEmpty(Window(weather).Property(weather_page))">Weather.LocationNext</onright>
 			<ondown condition="!String.IsEmpty(Window(weather).Property(Hourly.1.Time))">SetProperty(weather_page,hourly)</ondown>
 			<onup condition="!String.IsEmpty(Window(weather).Property(weather_page))">ClearProperty(weather_page,weather)</onup>
 			<ondown condition="[String.IsEmpty(Window(weather).Property(Hourly.1.Time)) | String.IsEqual(Window(weather).Property(weather_page),hourly)] + !String.IsEmpty(Window(weather).Property(Map.1.Area))">SetProperty(weather_focus_id,9001)</ondown>
@@ -36,7 +36,7 @@
 					<param name="texture">colors/black50.png</param>
 				</include>
 				<control type="group">
-					<visible>String.IsEmpty(Window(weather).Property(weather_page))</visible>
+					<visible>String.IsEmpty(Window(weather).Property(weather_page)) + !Weather.IsUpdating</visible>
 					<control type="group">
 						<top>24</top>
 						<control type="multiimage">
@@ -197,9 +197,20 @@
 						<textcolor>grey</textcolor>
 						<label>$INFO[Weather.LastUpdated,[COLOR grey2]$LOCALIZE[12014]: ,[/COLOR]]</label>
 					</control>
+					<control type="label">
+						<left>36</left>
+						<top>772</top>
+						<width>700</width>
+						<height>30</height>
+						<font>font12</font>
+						<textcolor>grey</textcolor>
+						<label>[COLOR grey2]$LOCALIZE[31069][/COLOR] ›</label>
+						<visible>Integer.IsGreater(Window(weather).Property(Locations),1)</visible>
+					</control>
 				</control>
 				<control type="group">
-					<visible>String.IsEqual(Window(weather).Property(weather_page),hourly)</visible>
+					<visible>$EXP[WeatherHourlyShown]</visible>
+					<animation effect="fade" time="200">Visible</animation>
 					<include content="WeatherHourlyHeader">
 						<param name="top">24</param>
 						<param name="icon"></param>
@@ -231,21 +242,23 @@
 						<label>$LOCALIZE[31163]</label>
 						<visible>!$EXP[WeatherHourlyHasRain]</visible>
 					</control>
-					<control type="list" id="9100">
-						<left>49</left>
-						<top>24</top>
-						<width>1750</width>
-						<height>792</height>
-						<orientation>horizontal</orientation>
-						<onclick>Action(noop)</onclick>
-						<itemlayout width="70" height="792">
-							<include>WeatherHourLayout</include>
-						</itemlayout>
-						<focusedlayout width="70" height="792">
-							<include>WeatherHourLayout</include>
-						</focusedlayout>
-						<content>plugin://script.skin.info.service/?action=infolabel_list&amp;from=1&amp;to=25&amp;template=Window(weather).Property(Hourly.{n}.{field})&amp;fields=Time,Temperature,Precipitation,ChancePrecipitation,WindSpeed,WindDirection,FanartCode&amp;scale=Temperature,WindSpeed&amp;floor=10&amp;reload=$INFO[Weather.LastUpdated]$INFO[Weather.Data(Current.Location)]$INFO[System.TemperatureUnits]</content>
-					</control>
+				</control>
+				<control type="list" id="9100">
+					<left>49</left>
+					<top>24</top>
+					<width>1750</width>
+					<height>792</height>
+					<orientation>horizontal</orientation>
+					<onclick>Action(noop)</onclick>
+					<itemlayout width="70" height="792">
+						<include>WeatherHourLayout</include>
+					</itemlayout>
+					<focusedlayout width="70" height="792">
+						<include>WeatherHourLayout</include>
+					</focusedlayout>
+					<content>plugin://script.skin.info.service/?action=infolabel_list&amp;from=1&amp;to=25&amp;template=Window(weather).Property(Hourly.{n}.{field})&amp;fields=Time,Temperature,Precipitation,ChancePrecipitation,WindSpeed,WindDirection,FanartCode&amp;scale=Temperature,WindSpeed&amp;floor=10&amp;reload=$INFO[Weather.LastUpdated]$INFO[Weather.Data(Current.Location)]$INFO[System.TemperatureUnits]</content>
+					<visible allowhiddenfocus="true">$EXP[WeatherHourlyShown]</visible>
+					<animation effect="fade" time="200">Visible</animation>
 				</control>
 				<control type="grouplist" id="9001">
 					<left>20</left>
@@ -257,7 +270,7 @@
 					<onleft>SetProperty(MediaMenu,True,Home)</onleft>
 					<onleft>SetFocus(9050)</onleft>
 					<onup>SetFocus(9000)</onup>
-					<visible allowhiddenfocus="true">String.IsEqual(Window(weather).Property(weather_page),maps)</visible>
+					<visible allowhiddenfocus="true">String.IsEqual(Window(weather).Property(weather_page),maps) + !Weather.IsUpdating</visible>
 					<control type="button" id="9011">
 						<width>350</width>
 						<align>center</align>
@@ -295,7 +308,7 @@
 					</control>
 				</control>
 				<control type="group">
-					<visible>String.IsEqual(Window(weather).Property(weather_page),maps)</visible>
+					<visible>String.IsEqual(Window(weather).Property(weather_page),maps) + !Weather.IsUpdating</visible>
 					<control type="image">
 						<left>20</left>
 						<top>90</top>
@@ -331,6 +344,11 @@
 						<fadetime>IconCrossfadeTime</fadetime>
 					</control>
 				</control>
+				<include content="BusySpinner">
+					<param name="left">876</param>
+					<param name="top">372</param>
+					<param name="visible">Weather.IsUpdating | [String.IsEqual(Window(weather).Property(weather_page),hourly) + Container(9100).IsUpdating]</param>
+				</include>
 			</control>
 			<control type="image">
 				<top>960</top>
@@ -341,7 +359,7 @@
 			</control>
 			<!-- Alerts -->
 			<control type="group">
-				<visible>$EXP[WeatherHasAlerts]</visible>
+				<visible>$EXP[WeatherHasAlerts] + !Weather.IsUpdating</visible>
 				<include>WindowOpenCloseAnimation</include>
 				<control type="label">
 					<left>56</left>
