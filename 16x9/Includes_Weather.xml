@@ -245,16 +245,21 @@
 		</control>
 	</include>
 	<include name="WeatherRainCell">
-		<definition>
+		<control type="group">
+			<visible>$PARAM[visible]</visible>
+			<left>2</left>
+			<top>534</top>
 			<control type="image">
-				<left>2</left>
-				<top>534</top>
+				<width>66</width>
+				<height>72</height>
+				<texture>colors/black75.png</texture>
+			</control>
+			<control type="image">
 				<width>66</width>
 				<height>72</height>
 				<texture colordiffuse="$PARAM[color]">colors/white.png</texture>
-				<visible>$PARAM[visible]</visible>
 			</control>
-		</definition>
+		</control>
 	</include>
 	<include name="WeatherWindArrow">
 		<param name="label" default="$VAR[WeatherWindArrowVar]" />
