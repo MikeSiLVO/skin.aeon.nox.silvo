@@ -223,7 +223,7 @@
 		<value condition="!Window.IsActive(settings) + !String.IsEqual(System.CurrentWindow,Container.FolderName)">$INFO[System.CurrentWindow]</value>
 	</variable>
 	<variable name="BreadcrumbsVar">
-		<value condition="Window.IsActive(weather)">$INFO[Weather.Location]</value>
+		<value condition="Window.IsActive(weather)">$INFO[Window(weather).Property(Location)]</value>
 		<value condition="Window.IsActive(service-LibreELEC-Settings-mainWindow.xml)">$ADDON[service.libreelec.settings 600]</value>
 		<value condition="Window.IsActive(service-CoreELEC-Settings-mainWindow.xml)">$ADDON[service.coreeelec.settings 600]</value>
 		<value condition="Window.IsActive(videos) + Container.Filtered">$VAR[BreadcrumbsFillerVar]$INFO[Container.FolderName,[COLOR grey2],: $LOCALIZE[587][/COLOR]]</value>
@@ -247,7 +247,7 @@
 		<value condition="String.IsEqual(Container(9000).ListItem.Property(InfoLine),pvr_stats) + PVR.IsRecording">$LOCALIZE[19158] $INFO[PVR.NowRecordingDateTime,[COLOR=white]] • [/COLOR][COLOR=FF48D1CC]$INFO[PVR.NowRecordingTitle][/COLOR][COLOR=white]$INFO[PVR.NowRecordingChannel, (,)][/COLOR]</value>
 		<value condition="String.IsEqual(Container(9000).ListItem.Property(InfoLine),pvr_stats) + PVR.HasNonRecordingTimer">$LOCALIZE[19157] $INFO[PVR.NextRecordingDateTime,[COLOR=white]] • [/COLOR]$INFO[PVR.NextRecordingTitle,[COLOR=white],[/COLOR]]$INFO[PVR.NextRecordingChannel,[COLOR=white] - ,[/COLOR]]</value>
 		<value condition="String.IsEqual(Container(9000).ListItem.Property(InfoLine),pvr_stats)">$INFO[Pvr.BackendChannels,[COLOR grey]$LOCALIZE[19019]:[/COLOR] ]$INFO[Pvr.BackendRecordings,[COLOR grey] • $LOCALIZE[19163]:[/COLOR] ]</value>
-		<value condition="String.IsEqual(Container(9000).ListItem.Property(InfoLine),weather)">$INFO[Weather.Location,[COLOR grey],:[/COLOR] ]$INFO[Weather.Conditions]</value>
+		<value condition="String.IsEqual(Container(9000).ListItem.Property(InfoLine),weather)">$INFO[Window(weather).Property(Location),[COLOR grey],:[/COLOR] ]$INFO[Weather.Conditions]</value>
 		<value condition="String.IsEqual(Container(9000).ListItem.Property(InfoLine),system_info)">$INFO[System.memory(used.percent),[COLOR grey]$LOCALIZE[31309]: [/COLOR]]$INFO[System.CPUUsage,[COLOR grey] • $LOCALIZE[13271] [/COLOR]]</value>
 		<value condition="String.IsEqual(Container(9000).ListItem.Property(InfoLine),path_stats_movies)">$INFO[Window(Home).Property(SkinInfo.PathStats.Count),[COLOR grey]$LOCALIZE[20342]:[/COLOR] ]$INFO[Window(Home).Property(SkinInfo.PathStats.Watched),[COLOR grey] • $LOCALIZE[16102]:[/COLOR] ]$INFO[Window(Home).Property(SkinInfo.PathStats.Unwatched),[COLOR grey] • $LOCALIZE[16101]:[/COLOR] ]$INFO[Window(Home).Property(SkinInfo.PathStats.InProgress),[COLOR grey] • $LOCALIZE[575]:[/COLOR] ]</value>
 		<value condition="String.IsEqual(Container(9000).ListItem.Property(InfoLine),path_stats_tvshows)">$INFO[Window(Home).Property(SkinInfo.PathStats.Count),[COLOR grey]$LOCALIZE[20343]:[/COLOR] ]$INFO[Window(Home).Property(SkinInfo.PathStats.Watched),[COLOR grey] • $LOCALIZE[16102]:[/COLOR] ]$INFO[Window(Home).Property(SkinInfo.PathStats.Unwatched),[COLOR grey] • $LOCALIZE[16101]:[/COLOR] ]$INFO[Window(Home).Property(SkinInfo.PathStats.InProgress),[COLOR grey] • $LOCALIZE[575]:[/COLOR] ]</value>

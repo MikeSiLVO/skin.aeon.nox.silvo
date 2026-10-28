@@ -77,7 +77,7 @@
 								<align>right</align>
 								<font>font52</font>
 								<textcolor>grey</textcolor>
-								<label>$INFO[Weather.Location]</label>
+								<label>$INFO[Window(weather).Property(Location)]</label>
 							</control>
 						</control>
 						<control type="group">
@@ -256,7 +256,7 @@
 					<focusedlayout width="70" height="792">
 						<include>WeatherHourLayout</include>
 					</focusedlayout>
-					<content>plugin://script.skin.info.service/?action=infolabel_list&amp;from=1&amp;to=25&amp;template=Window(weather).Property(Hourly.{n}.{field})&amp;fields=Time,Temperature,Precipitation,ChancePrecipitation,WindSpeed,WindDirection,FanartCode&amp;scale=Temperature,WindSpeed&amp;floor=10&amp;reload=$INFO[Weather.LastUpdated]$INFO[Weather.Data(Current.Location)]$INFO[System.TemperatureUnits]</content>
+					<content>plugin://script.skin.info.service/?action=infolabel_list&amp;from=1&amp;to=25&amp;template=Window(weather).Property(Hourly.{n}.{field})&amp;fields=Time,Temperature,Precipitation,ChancePrecipitation,WindSpeed,WindDirection,FanartCode&amp;scale=Temperature,WindSpeed&amp;floor=10&amp;reload=$INFO[Weather.LastUpdated]$INFO[Window(weather).Property(Location)]$INFO[System.TemperatureUnits]</content>
 					<visible allowhiddenfocus="true">$EXP[WeatherHourlyShown]</visible>
 					<animation effect="fade" time="200">Visible</animation>
 				</control>
