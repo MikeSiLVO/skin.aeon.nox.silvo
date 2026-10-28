@@ -937,113 +937,111 @@
 		</control>
 	</include>
 	<include name="PVRInfoChannelDetails">
-		<definition>
-			<include content="BackPanel">
-				<param name="left">0</param>
-				<param name="top">0</param>
-				<param name="width">628</param>
-				<param name="height">848</param>
-			</include>
+		<include content="BackPanel">
+			<param name="left">0</param>
+			<param name="top">0</param>
+			<param name="width">628</param>
+			<param name="height">848</param>
+		</include>
+		<control type="image">
+			<left>4</left>
+			<top>4</top>
+			<width>620</width>
+			<height>349</height>
+			<texture fallback="special://skin/extras/backgrounds/fallback_movies.jpg" background="true">$INFO[Skin.String(Home_Custom_Back_TV_Folder)]</texture>
+			<include>VisibleFadeAnimation</include>
+			<visible>!Player.HasVideo</visible>
+		</control>
+		<control type="group">
+			<left>4</left>
+			<top>4</top>
+			<include>VisibleFadeAnimation</include>
+			<visible>Player.HasVideo</visible>
 			<control type="image">
-				<left>4</left>
-				<top>4</top>
 				<width>620</width>
 				<height>349</height>
-				<texture fallback="special://skin/extras/backgrounds/fallback_movies.jpg" background="true">$INFO[Skin.String(Home_Custom_Back_TV_Folder)]</texture>
-				<include>VisibleFadeAnimation</include>
-				<visible>!Player.HasVideo</visible>
+				<texture>colors/black.png</texture>
 			</control>
-			<control type="group">
-				<left>4</left>
-				<top>4</top>
-				<include>VisibleFadeAnimation</include>
-				<visible>Player.HasVideo</visible>
-				<control type="image">
-					<width>620</width>
-					<height>349</height>
-					<texture>colors/black.png</texture>
-				</control>
-				<control type="videowindow">
-					<width>620</width>
-					<height>349</height>
-				</control>
-				<control type="image">
-					<width>620</width>
-					<height>60</height>
-					<texture>colors/black75.png</texture>
-				</control>
-				<control type="label">
-					<left>10</left>
-					<top>8</top>
-					<width>484</width>
-					<height>44</height>
-					<font>font13</font>
-					<label>[I]$INFO[VideoPlayer.Title,$LOCALIZE[31040]:  ][/I]</label>
-					<scroll>true</scroll>
-				</control>
-				<control type="image">
-					<left>510</left>
-					<top>2</top>
-					<width>100</width>
-					<height>56</height>
-					<aspectratio align="right">keep</aspectratio>
-					<texture background="true">$INFO[VideoPlayer.ChannelLogo]</texture>
-				</control>
+			<control type="videowindow">
+				<width>620</width>
+				<height>349</height>
+			</control>
+			<control type="image">
+				<width>620</width>
+				<height>60</height>
+				<texture>colors/black75.png</texture>
 			</control>
 			<control type="label">
-				<left>14</left>
-				<top>363</top>
-				<width>578</width>
-				<height>30</height>
-				<align>center</align>
-				<font>font15_bold</font>
-				<textcolor>$VAR[ThemeLabelColor]</textcolor>
-				<label>$INFO[Container(50).ListItem.Title]</label>
+				<left>10</left>
+				<top>8</top>
+				<width>484</width>
+				<height>44</height>
+				<font>font13</font>
+				<label>[I]$INFO[VideoPlayer.Title,$LOCALIZE[31040]:  ][/I]</label>
 				<scroll>true</scroll>
 			</control>
-			<control type="label">
-				<left>14</left>
-				<top>403</top>
-				<width>578</width>
-				<height>30</height>
-				<align>center</align>
-				<font>font12</font>
-				<textcolor>D0FFFFFF</textcolor>
-				<label>$INFO[Container(50).ListItem.StartTime]$INFO[Container(50).ListItem.EndTime, - ]</label>
-				<visible>Container(50).ListItem.HasEpg</visible>
+			<control type="image">
+				<left>510</left>
+				<top>2</top>
+				<width>100</width>
+				<height>56</height>
+				<aspectratio align="right">keep</aspectratio>
+				<texture background="true">$INFO[VideoPlayer.ChannelLogo]</texture>
 			</control>
-			<control type="label">
-				<left>14</left>
-				<top>443</top>
-				<width>578</width>
-				<height>27</height>
-				<align>center</align>
-				<textcolor>$VAR[ThemeLabelColor]</textcolor>
-				<label>[B]$VAR[PVREpisodeLabelVar][/B]</label>
-			</control>
-			<include content="PVRInfoPlot">
-				<param name="top">482</param>
-				<param name="height">197</param>
-				<param name="label">$VAR[PVRPlotVar]</param>
-			</include>
-			<control type="label">
-				<left>14</left>
-				<top>689</top>
-				<width>578</width>
-				<height>40</height>
-				<textcolor>$VAR[ThemeLabelColor]</textcolor>
-				<label>$INFO[Container(50).ListItem.Genre,$LOCALIZE[515]: [COLOR grey2],[/COLOR]]</label>
-			</control>
-			<control type="label">
-				<left>14</left>
-				<top>739</top>
-				<width>578</width>
-				<height>105</height>
-				<textcolor>$VAR[ThemeLabelColor]</textcolor>
-				<label>$VAR[PVRNextLabelVar]</label>
-				<wrapmultiline>true</wrapmultiline>
-			</control>
-		</definition>
+		</control>
+		<control type="label">
+			<left>14</left>
+			<top>363</top>
+			<width>578</width>
+			<height>30</height>
+			<align>center</align>
+			<font>font15_bold</font>
+			<textcolor>$VAR[ThemeLabelColor]</textcolor>
+			<label>$INFO[Container(50).ListItem.Title]</label>
+			<scroll>true</scroll>
+		</control>
+		<control type="label">
+			<left>14</left>
+			<top>403</top>
+			<width>578</width>
+			<height>30</height>
+			<align>center</align>
+			<font>font12</font>
+			<textcolor>D0FFFFFF</textcolor>
+			<label>$INFO[Container(50).ListItem.StartTime]$INFO[Container(50).ListItem.EndTime, - ]</label>
+			<visible>Container(50).ListItem.HasEpg</visible>
+		</control>
+		<control type="label">
+			<left>14</left>
+			<top>443</top>
+			<width>578</width>
+			<height>27</height>
+			<align>center</align>
+			<textcolor>$VAR[ThemeLabelColor]</textcolor>
+			<label>[B]$VAR[PVREpisodeLabelVar][/B]</label>
+		</control>
+		<include content="PVRInfoPlot">
+			<param name="top">482</param>
+			<param name="height">197</param>
+			<param name="label">$VAR[PVRPlotVar]</param>
+		</include>
+		<control type="label">
+			<left>14</left>
+			<top>689</top>
+			<width>578</width>
+			<height>40</height>
+			<textcolor>$VAR[ThemeLabelColor]</textcolor>
+			<label>$INFO[Container(50).ListItem.Genre,$LOCALIZE[515]: [COLOR grey2],[/COLOR]]</label>
+		</control>
+		<control type="label">
+			<left>14</left>
+			<top>739</top>
+			<width>578</width>
+			<height>105</height>
+			<textcolor>$VAR[ThemeLabelColor]</textcolor>
+			<label>$VAR[PVRNextLabelVar]</label>
+			<wrapmultiline>true</wrapmultiline>
+		</control>
 	</include>
 	<include name="PVRInfoDefaultDetails">
 		<param name="plottop" default="222" />
@@ -1317,9 +1315,6 @@
 		</definition>
 	</include>
 	<include name="PVRInfoPlot">
-		<param name="top" />
-		<param name="height" />
-		<param name="label" />
 		<param name="textcolor" default="white" />
 		<param name="visible" default="true" />
 		<param name="bottomdivider" default="true" />

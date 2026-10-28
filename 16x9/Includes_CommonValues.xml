@@ -61,7 +61,6 @@
 	</include>
 	<include name="SettingsButtonCommonValues">
 		<param name="is_addon_status" default="false" />
-		<param name="addon">$PARAM[addon]</param>
 		<definition>
 			<font>font15</font>
 			<textoffsetx>30</textoffsetx>
@@ -184,18 +183,15 @@
 		<animation effect="fade" time="200">VisibleChange</animation>
 	</include>
 	<include name="CustomColorRadioButton">
-		<param name="ColorStringVar" />
-		<definition>
-			<width>1401</width>
-			<height>90</height>
-			<textoffsetx>30</textoffsetx>
-			<font>font15</font>
-			<label2>[LIGHT][UPPERCASE]$PARAM[ColorStringVar][/UPPERCASE][/LIGHT]             </label2>
-			<textureradioonfocus colordiffuse="$PARAM[ColorStringVar]">colors/grey.png</textureradioonfocus>
-			<textureradioonnofocus colordiffuse="$PARAM[ColorStringVar]">colors/grey.png</textureradioonnofocus>
-			<textureradioofffocus colordiffuse="$PARAM[ColorStringVar]">colors/grey.png</textureradioofffocus>
-			<textureradiooffnofocus colordiffuse="$PARAM[ColorStringVar]">colors/grey.png</textureradiooffnofocus>
-			<texturefocus colordiffuse="$VAR[HighlightBarColor]" border="1">colors/white50.png</texturefocus>
-		</definition>
+		<width>1401</width>
+		<height>90</height>
+		<textoffsetx>30</textoffsetx>
+		<font>font15</font>
+		<label2>[LIGHT][UPPERCASE]$PARAM[ColorStringVar][/UPPERCASE][/LIGHT]             </label2>
+		<textureradioonfocus colordiffuse="$PARAM[ColorStringVar]">colors/grey.png</textureradioonfocus>
+		<textureradioonnofocus colordiffuse="$PARAM[ColorStringVar]">colors/grey.png</textureradioonnofocus>
+		<textureradioofffocus colordiffuse="$PARAM[ColorStringVar]">colors/grey.png</textureradioofffocus>
+		<textureradiooffnofocus colordiffuse="$PARAM[ColorStringVar]">colors/grey.png</textureradiooffnofocus>
+		<texturefocus colordiffuse="$VAR[HighlightBarColor]" border="1">colors/white50.png</texturefocus>
 	</include>
 </includes>

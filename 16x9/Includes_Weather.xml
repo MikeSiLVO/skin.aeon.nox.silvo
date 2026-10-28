@@ -68,22 +68,20 @@
 		</definition>
 	</include>
 	<include name="WeatherDayItem">
-		<definition>
-			<item>
-				<property name="LongDay">$INFO[Window(Weather).Property(Daily.$PARAM[day].LongDay)]</property>
-				<property name="Title">$INFO[Window(Weather).Property(Daily.$PARAM[day].Title)]</property>
-				<property name="ShortDay">$INFO[Window(Weather).Property(Daily.$PARAM[day].ShortDay)]</property>
-				<property name="Outlook">$INFO[Window(Weather).Property(Daily.$PARAM[day].Outlook)]</property>
-				<property name="FanartCode">$INFO[Window(Weather).Property(Daily.$PARAM[day].FanartCode)]</property>
-				<property name="HighTemperature">$INFO[Window(Weather).Property(Daily.$PARAM[day].HighTemperature)]</property>
-				<property name="LowTemperature">$INFO[Window(Weather).Property(Daily.$PARAM[day].LowTemperature)]</property>
-				<property name="Precipitation">$INFO[Window(Weather).Property(Daily.$PARAM[day].Precipitation)]</property>
-				<property name="ChancePrecipitation">$INFO[Window(Weather).Property(Daily.$PARAM[day].ChancePrecipitation)]</property>
-				<property name="WindSpeed">$INFO[Window(Weather).Property(Daily.$PARAM[day].WindSpeed)]</property>
-				<property name="WindDirection">$INFO[Window(Weather).Property(Daily.$PARAM[day].WindDirection)]</property>
-				<visible>!String.IsEmpty(Window(Weather).Property(Daily.$PARAM[day].LongDay)) | !String.IsEmpty(Window(Weather).Property(Daily.$PARAM[day].Title)) | !String.IsEmpty(Window(Weather).Property(Daily.$PARAM[day].ShortDay))</visible>
-			</item>
-		</definition>
+		<item>
+			<property name="LongDay">$INFO[Window(Weather).Property(Daily.$PARAM[day].LongDay)]</property>
+			<property name="Title">$INFO[Window(Weather).Property(Daily.$PARAM[day].Title)]</property>
+			<property name="ShortDay">$INFO[Window(Weather).Property(Daily.$PARAM[day].ShortDay)]</property>
+			<property name="Outlook">$INFO[Window(Weather).Property(Daily.$PARAM[day].Outlook)]</property>
+			<property name="FanartCode">$INFO[Window(Weather).Property(Daily.$PARAM[day].FanartCode)]</property>
+			<property name="HighTemperature">$INFO[Window(Weather).Property(Daily.$PARAM[day].HighTemperature)]</property>
+			<property name="LowTemperature">$INFO[Window(Weather).Property(Daily.$PARAM[day].LowTemperature)]</property>
+			<property name="Precipitation">$INFO[Window(Weather).Property(Daily.$PARAM[day].Precipitation)]</property>
+			<property name="ChancePrecipitation">$INFO[Window(Weather).Property(Daily.$PARAM[day].ChancePrecipitation)]</property>
+			<property name="WindSpeed">$INFO[Window(Weather).Property(Daily.$PARAM[day].WindSpeed)]</property>
+			<property name="WindDirection">$INFO[Window(Weather).Property(Daily.$PARAM[day].WindDirection)]</property>
+			<visible>!String.IsEmpty(Window(Weather).Property(Daily.$PARAM[day].LongDay)) | !String.IsEmpty(Window(Weather).Property(Daily.$PARAM[day].Title)) | !String.IsEmpty(Window(Weather).Property(Daily.$PARAM[day].ShortDay))</visible>
+		</item>
 	</include>
 	<include name="WeatherDayLayout">
 		<control type="label">
@@ -161,43 +159,41 @@
 		</control>
 	</include>
 	<include name="WeatherHourlyHeader">
-		<definition>
-			<control type="grouplist">
-				<left>49</left>
-				<top>$PARAM[top]</top>
+		<control type="grouplist">
+			<left>49</left>
+			<top>$PARAM[top]</top>
+			<width>1750</width>
+			<height>36</height>
+			<orientation>horizontal</orientation>
+			<itemgap>12</itemgap>
+			<control type="label">
+				<width>40</width>
+				<height>36</height>
+				<align>center</align>
+				<aligny>center</aligny>
+				<font>IconSmallMD</font>
+				<textcolor>grey</textcolor>
+				<label>$PARAM[icon]</label>
+			</control>
+			<control type="label">
+				<width>auto</width>
+				<height>36</height>
+				<aligny>center</aligny>
+				<font>font13_title</font>
+				<textcolor>grey</textcolor>
+				<label>$PARAM[label]</label>
+			</control>
+			<control type="group">
 				<width>1750</width>
 				<height>36</height>
-				<orientation>horizontal</orientation>
-				<itemgap>12</itemgap>
-				<control type="label">
-					<width>40</width>
-					<height>36</height>
-					<align>center</align>
-					<aligny>center</aligny>
-					<font>IconSmallMD</font>
-					<textcolor>grey</textcolor>
-					<label>$PARAM[icon]</label>
-				</control>
-				<control type="label">
-					<width>auto</width>
-					<height>36</height>
-					<aligny>center</aligny>
-					<font>font13_title</font>
-					<textcolor>grey</textcolor>
-					<label>$PARAM[label]</label>
-				</control>
-				<control type="group">
+				<control type="image">
+					<top>17</top>
 					<width>1750</width>
-					<height>36</height>
-					<control type="image">
-						<top>17</top>
-						<width>1750</width>
-						<height>2</height>
-						<texture>colors/white25.png</texture>
-					</control>
+					<height>2</height>
+					<texture>colors/white25.png</texture>
 				</control>
 			</control>
-		</definition>
+		</control>
 	</include>
 	<include name="WeatherHourLabel">
 		<param name="visible" default="true" />
@@ -233,22 +229,20 @@
 		</definition>
 	</include>
 	<include name="WeatherTempBar">
-		<definition>
-			<control type="progress">
-				<left>3</left>
-				<top>368</top>
-				<width>64</width>
-				<height>16</height>
-				<texturebg>colors/blank.png</texturebg>
-				<midtexture colordiffuse="$PARAM[color]">colors/white.png</midtexture>
-				<info>ListItem.Property(Temperature.Scaled)</info>
-				<visible>$PARAM[visible]</visible>
-				<animation type="Conditional" condition="true">
-					<effect type="rotate" end="90" center="auto" />
-					<effect type="zoom" end="344,100" center="auto" />
-				</animation>
-			</control>
-		</definition>
+		<control type="progress">
+			<left>3</left>
+			<top>368</top>
+			<width>64</width>
+			<height>16</height>
+			<texturebg>colors/blank.png</texturebg>
+			<midtexture colordiffuse="$PARAM[color]">colors/white.png</midtexture>
+			<info>ListItem.Property(Temperature.Scaled)</info>
+			<visible>$PARAM[visible]</visible>
+			<animation type="Conditional" condition="true">
+				<effect type="rotate" end="90" center="auto" />
+				<effect type="zoom" end="344,100" center="auto" />
+			</animation>
+		</control>
 	</include>
 	<include name="WeatherRainCell">
 		<definition>

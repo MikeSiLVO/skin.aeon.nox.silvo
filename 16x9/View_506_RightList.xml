@@ -541,7 +541,6 @@
 	</include>
 	<include name="RightListFocusedLayout">
 		<param name="visibleSubLabelNoYear" default="[[Container.Content(movies) | Container.Content(videoversions) | Container.Content(musicvideos)] + !Skin.HasSetting(rightlistalternate)] | [!Container.Content(movies) + !Container.Content(musicvideos) + !Skin.HasSetting(rightlistalternatetv) + !Window.IsActive(music)]" />
-		<param name="width" />
 		<param name="labelColor" default="$VAR[ThemeLabelColor]" />
 		<definition>
 			<control type="label">
@@ -617,7 +616,6 @@
 	</include>
 	<include name="RightListItemLayout">
 		<param name="visibleSubLabelNoYear" default="[[Container.Content(movies) | Container.Content(videoversions) | Container.Content(musicvideos)] + !Skin.HasSetting(rightlistalternate)] | [!Container.Content(movies) + !Container.Content(videoversions) + !Container.Content(musicvideos) + !Skin.HasSetting(rightlistalternatetv) + !Window.IsActive(music)]" />
-		<param name="width" />
 		<param name="labelColor" default="white" />
 		<definition>
 			<control type="label">

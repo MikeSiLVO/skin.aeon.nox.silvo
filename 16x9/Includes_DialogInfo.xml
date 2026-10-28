@@ -20,7 +20,6 @@
 	<include name="InfoPoster">
 		<param name="texture" default="$VAR[VideoInfoPosterVar]" />
 		<param name="aspectratio" default="scale" />
-		<param name="logo" default="" />
 		<definition>
 			<control type="image">
 				<texture>colors/black.png</texture>
@@ -43,8 +42,8 @@
 	<include name="ExtendedInfoListLayout">
 		<param name="numitems" default="0" />
 		<param name="width" default="1200" />
-		<param name="overlayVisibility">!String.IsEmpty(ListItem.Property(DBID))</param>
-		<param name="labelVisibility">false</param>
+		<param name="overlayVisibility" default="!String.IsEmpty(ListItem.Property(DBID))" />
+		<param name="labelVisibility" default="false" />
 		<param name="label" default="$INFO[ListItem.Label2]" />
 		<param name="label1" default="$INFO[ListItem.Label]" />
 		<param name="label2" default="$INFO[ListItem.Year]" />
