@@ -462,6 +462,7 @@
 				<include>SettingsTextboxValues</include>
 				<label>$VAR[SkinShortcutsDescriptionVar]</label>
 				<autoscroll time="3000" delay="4000" repeat="5000">true</autoscroll>
+				<visible>String.IsEmpty(Window.Property(additionalDialog)) | !String.Contains(Window(Home).Property(skinshortcuts-dialog),custom-widget)</visible>
 				<animation effect="slide" end="-278" condition="ControlGroup(90000).HasFocus">Conditional</animation>
 			</control>
 		</control>
