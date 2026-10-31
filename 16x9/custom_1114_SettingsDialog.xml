@@ -21,9 +21,8 @@
 				<param name="buttons_ondown">90200</param>
 			</include>
 			<control type="grouplist" id="90200">
-				<left>1</left>
 				<top>68</top>
-				<width>1498</width>
+				<width>1486</width>
 				<height>660</height>
 				<pagecontrol>6</pagecontrol>
 				<onup>90200</onup>
@@ -37,16 +36,13 @@
 				<include condition="String.IsEqual(Window(Home).Property(DialogSettings),livetv)">LiveTVSettings</include>
 			</control>
 			<control type="scrollbar" id="6">
-				<left>1491</left>
-				<top>68</top>
-				<width>8</width>
-				<height>660</height>
+				<include content="ScrollbarValues">
+					<param name="left">1486</param>
+					<param name="top">68</param>
+					<param name="height">660</param>
+				</include>
 				<onleft>90200</onleft>
 				<onright>97</onright>
-				<texturesliderbackground>colors/black.png</texturesliderbackground>
-				<texturesliderbar>colors/white25.png</texturesliderbar>
-				<texturesliderbarfocus colordiffuse="$VAR[FocusedScrollbarColor]">colors/white.png</texturesliderbarfocus>
-				<showonepage>false</showonepage>
 			</control>
 		</control>
 		<include>DebugWindow</include>
