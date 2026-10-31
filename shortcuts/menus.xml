@@ -8,11 +8,11 @@
 	<dialogs>
 		<subdialog buttonID="800" mode="widget1" setfocus="309">
 			<!-- After widget picker closes, auto-open custom widget editor if widgetType=custom -->
-			<onclose condition="widgetType=custom" action="menu" menu="{item}.customwidget" />
+			<onclose condition="widgetType=custom" action="menu" menu="{customWidget}" />
 		</subdialog>
 		<subdialog buttonID="801" mode="widget2" suffix=".2" setfocus="309">
 			<!-- After widget picker closes, auto-open custom widget editor if widgetType.2=custom -->
-			<onclose condition="widgetType.2=custom" action="menu" menu="{item}.customwidget.2" />
+			<onclose condition="widgetType.2=custom" action="menu" menu="{customWidget.2}" />
 		</subdialog>
 	</dialogs>
 	<!-- Main Menu -->
