@@ -28,7 +28,7 @@
 			<control type="group">
 				<top>68</top>
 				<control type="list" id="450">
-					<width>968</width>
+					<width>954</width>
 					<height>540</height>
 					<onleft>90000</onleft>
 					<onright condition="Control.IsVisible(60)">60</onright>
@@ -39,9 +39,9 @@
 					<pagecontrol>60</pagecontrol>
 					<viewtype>list</viewtype>
 					<scrolltime tween="quadratic" easing="out">200</scrolltime>
-					<itemlayout height="60" width="968">
+					<itemlayout height="60" width="954">
 						<control type="label">
-							<width>968</width>
+							<width>954</width>
 							<height>60</height>
 							<font>font14</font>
 							<textoffsetx>15</textoffsetx>
@@ -50,16 +50,16 @@
 							<label>$INFO[ListItem.Label]</label>
 						</control>
 					</itemlayout>
-					<focusedlayout height="60" width="968">
+					<focusedlayout height="60" width="954">
 						<control type="image">
-							<width>968</width>
+							<width>954</width>
 							<height>62</height>
 							<texture colordiffuse="$VAR[HighlightBarColor]" border="5">colors/white50.png</texture>
 							<visible>Control.HasFocus(450)</visible>
 							<include>VisibleFadeAnimation</include>
 						</control>
 						<control type="label">
-							<width>968</width>
+							<width>954</width>
 							<height>60</height>
 							<font>font14</font>
 							<textoffsetx>15</textoffsetx>
@@ -69,7 +69,7 @@
 					</focusedlayout>
 				</control>
 				<control type="panel" id="451">
-					<width>960</width>
+					<width>954</width>
 					<height>540</height>
 					<onleft>90000</onleft>
 					<onright condition="Control.IsVisible(60)">60</onright>
@@ -80,9 +80,9 @@
 					<pagecontrol>60</pagecontrol>
 					<viewtype>icon</viewtype>
 					<scrolltime tween="quadratic" easing="out">300</scrolltime>
-					<itemlayout height="180" width="320">
+					<itemlayout height="180" width="318">
 						<control type="image">
-							<width>320</width>
+							<width>318</width>
 							<height>180</height>
 							<aspectratio>keep</aspectratio>
 							<texture colordiffuse="BAFFFFFF" background="true">$INFO[ListItem.Icon]</texture>
@@ -90,14 +90,14 @@
 						</control>
 						<control type="image">
 							<top>120</top>
-							<width>320</width>
+							<width>318</width>
 							<height>60</height>
 							<texture>colors/black50.png</texture>
 							<bordersize>8</bordersize>
 						</control>
 						<control type="label">
 							<top>120</top>
-							<width>320</width>
+							<width>318</width>
 							<height>60</height>
 							<font>font14</font>
 							<align>center</align>
@@ -106,19 +106,19 @@
 							<label>$INFO[ListItem.Label]</label>
 						</control>
 					</itemlayout>
-					<focusedlayout height="180" width="320">
+					<focusedlayout height="180" width="318">
 						<control type="group">
 							<animation type="Focus" reversible="false">
 								<effect type="zoom" start="95" end="100" time="300" tween="sine" easing="inout" center="auto" />
 								<effect type="fade" start="80" end="100" time="300" tween="sine" easing="in" />
 							</animation>
 							<control type="image">
-								<width>320</width>
+								<width>318</width>
 								<height>180</height>
 								<texture border="6" infill="false" colordiffuse="$VAR[HighlightBarColor]">colors/white.png</texture>
 							</control>
 							<control type="image">
-								<width>320</width>
+								<width>318</width>
 								<height>180</height>
 								<aspectratio>keep</aspectratio>
 								<texture background="true">$INFO[ListItem.Icon]</texture>
@@ -126,14 +126,14 @@
 							</control>
 							<control type="image">
 								<top>120</top>
-								<width>320</width>
+								<width>318</width>
 								<height>60</height>
 								<texture>colors/black50.png</texture>
 								<bordersize>8</bordersize>
 							</control>
 							<control type="label">
 								<top>120</top>
-								<width>320</width>
+								<width>318</width>
 								<height>60</height>
 								<font>font14</font>
 								<align>center</align>
@@ -144,16 +144,15 @@
 					</focusedlayout>
 				</control>
 				<control type="scrollbar" id="60">
-					<left>960</left>
-					<width>8</width>
-					<height>540</height>
-					<onleft>450</onleft>
+					<include content="ScrollbarValues">
+						<param name="left">954</param>
+						<param name="top">0</param>
+						<param name="height">540</param>
+					</include>
+					<onleft condition="Control.IsVisible(450)">450</onleft>
+					<onleft condition="Control.IsVisible(451)">451</onleft>
 					<onright condition="Control.IsEnabled(416)">9000</onright>
 					<onright condition="!Control.IsEnabled(416)">90000</onright>
-					<texturesliderbackground>colors/black.png</texturesliderbackground>
-					<texturesliderbar>colors/white25.png</texturesliderbar>
-					<texturesliderbarfocus colordiffuse="$VAR[FocusedScrollbarColor]">colors/white.png</texturesliderbarfocus>
-					<showonepage>false</showonepage>
 				</control>
 			</control>
 			<control type="group">
