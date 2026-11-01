@@ -35,22 +35,20 @@
 				<haspath>true</haspath>
 			</control>
 			<control type="scrollbar" id="60">
-				<left>853</left>
-				<top>182</top>
-				<width>8</width>
-				<height>720</height>
+				<include content="ScrollbarValues">
+					<param name="left">847</param>
+					<param name="top">182</param>
+					<param name="height">720</param>
+				</include>
 				<onleft>50</onleft>
 				<onright>100</onright>
 				<ondown>60</ondown>
 				<onup>60</onup>
-				<texturesliderbar>colors/white25.png</texturesliderbar>
-				<texturesliderbarfocus colordiffuse="$VAR[FocusedScrollbarColor]">colors/white.png</texturesliderbarfocus>
-				<showonepage>false</showonepage>
 			</control>
 			<control type="list" id="50">
 				<left>32</left>
 				<top>182</top>
-				<width>821</width>
+				<width>815</width>
 				<height>720</height>
 				<onleft>SetProperty(MediaMenu,True,Home)</onleft>
 				<onleft>SetFocus(9050)</onleft>
@@ -59,7 +57,7 @@
 				<ondown>50</ondown>
 				<pagecontrol>60</pagecontrol>
 				<scrolltime tween="quadratic" easing="out">200</scrolltime>
-				<itemlayout height="60" width="821">
+				<itemlayout height="60" width="815">
 					<control type="label">
 						<width>630</width>
 						<height>60</height>
@@ -69,8 +67,7 @@
 						<label>$INFO[ListItem.Label]</label>
 					</control>
 					<control type="label">
-						<left>821</left>
-						<width>821</width>
+						<width>815</width>
 						<height>60</height>
 						<font>font14</font>
 						<textoffsetx>15</textoffsetx>
@@ -79,25 +76,25 @@
 						<label>$INFO[ListItem.Label2]</label>
 					</control>
 				</itemlayout>
-				<focusedlayout height="60" width="821">
+				<focusedlayout height="60" width="815">
 					<control type="image">
-						<width>821</width>
+						<width>815</width>
 						<height>60</height>
 						<texture colordiffuse="$VAR[HighlightBarColor]" border="5">colors/white50.png</texture>
 						<visible>Control.HasFocus(50)</visible>
 						<include>VisibleFadeAnimation</include>
 					</control>
 					<control type="label">
-						<width>821</width>
+						<width>630</width>
 						<height>60</height>
 						<font>font14</font>
 						<textoffsetx>15</textoffsetx>
+						<scroll>true</scroll>
 						<label>$INFO[ListItem.Label]</label>
 						<animation effect="fade" start="100" end="70" time="300" tween="sine" easing="inout" condition="!Control.HasFocus(50)">Conditional</animation>
 					</control>
 					<control type="label">
-						<left>821</left>
-						<width>821</width>
+						<width>815</width>
 						<height>60</height>
 						<font>font14</font>
 						<textoffsetx>15</textoffsetx>
@@ -128,7 +125,7 @@
 				<param name="texture">colors/black75.png</param>
 			</include>
 			<control type="label" id="101">
-				<left>871</left>
+				<left>50</left>
 				<top>910</top>
 				<width>821</width>
 				<height>90</height>
@@ -138,21 +135,19 @@
 				<haspath>true</haspath>
 			</control>
 			<control type="scrollbar" id="61">
-				<left>853</left>
-				<top>182</top>
-				<width>8</width>
-				<height>720</height>
+				<include content="ScrollbarValues">
+					<param name="left">847</param>
+					<param name="top">182</param>
+					<param name="height">720</param>
+				</include>
 				<onleft>100</onleft>
 				<onright>SetProperty(MediaMenu,True,Home)</onright>
 				<onright>SetFocus(9050)</onright>
-				<texturesliderbar>colors/white25.png</texturesliderbar>
-				<texturesliderbarfocus colordiffuse="$VAR[FocusedScrollbarColor]">colors/white.png</texturesliderbarfocus>
-				<showonepage>false</showonepage>
 			</control>
 			<control type="list" id="100">
 				<left>32</left>
 				<top>182</top>
-				<width>821</width>
+				<width>815</width>
 				<height>720</height>
 				<onleft>60</onleft>
 				<onright>61</onright>
@@ -160,7 +155,7 @@
 				<ondown>100</ondown>
 				<pagecontrol>61</pagecontrol>
 				<scrolltime tween="quadratic" easing="out">200</scrolltime>
-				<itemlayout height="60" width="821">
+				<itemlayout height="60" width="815">
 					<control type="label">
 						<width>630</width>
 						<height>60</height>
@@ -170,8 +165,7 @@
 						<label>$INFO[ListItem.Label]</label>
 					</control>
 					<control type="label">
-						<left>821</left>
-						<width>821</width>
+						<width>815</width>
 						<height>60</height>
 						<font>font14</font>
 						<textoffsetx>15</textoffsetx>
@@ -180,25 +174,25 @@
 						<label>$INFO[ListItem.Label2]</label>
 					</control>
 				</itemlayout>
-				<focusedlayout height="60" width="821">
+				<focusedlayout height="60" width="815">
 					<control type="image">
-						<width>821</width>
+						<width>815</width>
 						<height>60</height>
 						<texture colordiffuse="$VAR[HighlightBarColor]" border="5">colors/white50.png</texture>
 						<visible>Control.HasFocus(100)</visible>
 						<include>VisibleFadeAnimation</include>
 					</control>
 					<control type="label">
-						<width>821</width>
+						<width>630</width>
 						<height>60</height>
 						<font>font14</font>
 						<textoffsetx>15</textoffsetx>
+						<scroll>true</scroll>
 						<label>$INFO[ListItem.Label]</label>
 						<animation effect="fade" start="100" end="70" time="300" tween="sine" easing="inout" condition="!Control.HasFocus(100)">Conditional</animation>
 					</control>
 					<control type="label">
-						<left>821</left>
-						<width>821</width>
+						<width>815</width>
 						<height>60</height>
 						<font>font14</font>
 						<textoffsetx>15</textoffsetx>
