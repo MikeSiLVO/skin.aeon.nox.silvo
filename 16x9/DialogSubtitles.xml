@@ -20,13 +20,13 @@
 				</include>
 				<control type="list" id="120">
 					<top>68</top>
-					<width>1492</width>
+					<width>1486</width>
 					<height>630</height>
 					<onleft>97</onleft>
 					<onright>121</onright>
 					<pagecontrol>121</pagecontrol>
 					<scrolltime tween="quadratic" easing="out">200</scrolltime>
-					<itemlayout width="1492" height="90">
+					<itemlayout width="1486" height="90">
 						<control type="image">
 							<left>18</left>
 							<top>22</top>
@@ -56,7 +56,7 @@
 						</control>
 						<control type="label">
 							<left>80</left>
-							<width>1252</width>
+							<width>1246</width>
 							<height>90</height>
 							<font>font15</font>
 							<label>$INFO[ListItem.Label2]</label>
@@ -65,7 +65,7 @@
 						</control>
 						<control type="label">
 							<left>155</left>
-							<width>1177</width>
+							<width>1171</width>
 							<height>90</height>
 							<font>font15</font>
 							<label>$INFO[ListItem.Label2]</label>
@@ -73,7 +73,7 @@
 							<visible>ListItem.Property(sync) | ListItem.Property(hearing_imp)</visible>
 						</control>
 						<control type="image">
-							<left>1342</left>
+							<left>1336</left>
 							<width>150</width>
 							<height>50</height>
 							<aspectratio>keep</aspectratio>
@@ -81,7 +81,7 @@
 							<texture colordiffuse="$VAR[ThemeLabelColor]">$INFO[ListItem.ActualIcon,flags/rating/,.png]</texture>
 						</control>
 						<control type="label">
-							<left>1342</left>
+							<left>1336</left>
 							<top>45</top>
 							<width>150</width>
 							<height>30</height>
@@ -91,9 +91,9 @@
 							<label>$INFO[ListItem.Label]</label>
 						</control>
 					</itemlayout>
-					<focusedlayout width="1492" height="90">
+					<focusedlayout width="1486" height="90">
 						<control type="image">
-							<width>1492</width>
+							<width>1486</width>
 							<height>90</height>
 							<texture colordiffuse="$VAR[HighlightBarColor]" border="5">colors/white50.png</texture>
 							<include>VisibleFadeAnimation</include>
@@ -141,14 +141,14 @@
 							<visible>ListItem.Property(sync) | ListItem.Property(hearing_imp)</visible>
 						</control>
 						<control type="image">
-							<left>1342</left>
+							<left>1336</left>
 							<width>150</width>
 							<height>50</height>
 							<aspectratio>keep</aspectratio>
 							<texture colordiffuse="$VAR[ThemeLabelColor]">$INFO[ListItem.ActualIcon,flags/rating/,.png]</texture>
 						</control>
 						<control type="label">
-							<left>1342</left>
+							<left>1336</left>
 							<top>45</top>
 							<width>150</width>
 							<height>30</height>
@@ -159,15 +159,13 @@
 					</focusedlayout>
 				</control>
 				<control type="scrollbar" id="121">
-					<left>1492</left>
-					<top>68</top>
-					<width>8</width>
-					<height>630</height>
-					<onleft>97</onleft>
+					<include content="ScrollbarValues">
+						<param name="left">1486</param>
+						<param name="top">68</param>
+						<param name="height">630</param>
+					</include>
+					<onleft>120</onleft>
 					<onright>150</onright>
-					<texturesliderbar>colors/white25.png</texturesliderbar>
-					<texturesliderbarfocus colordiffuse="$VAR[FocusedScrollbarColor]">colors/white.png</texturesliderbarfocus>
-					<showonepage>false</showonepage>
 				</control>
 				<include content="PanelDivider">
 					<param name="top">698</param>
