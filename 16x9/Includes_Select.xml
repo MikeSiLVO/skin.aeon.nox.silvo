@@ -39,9 +39,8 @@
 			</control>
 			<control type="group" id="9000">
 				<control type="list" id="3">
-					<left>1</left>
 					<top>68</top>
-					<width>958</width>
+					<width>945</width>
 					<height>540</height>
 					<onup>3</onup>
 					<ondown>3</ondown>
@@ -49,9 +48,9 @@
 					<onright>60</onright>
 					<pagecontrol>60</pagecontrol>
 					<scrolltime tween="quadratic" easing="out">200</scrolltime>
-					<itemlayout height="90" width="950" condition="$EXP[IsSkinShortcutsPicker]">
+					<itemlayout height="90" width="945" condition="$EXP[IsSkinShortcutsPicker]">
 						<control type="label">
-							<width>950</width>
+							<width>945</width>
 							<height>90</height>
 							<textoffsetx>15</textoffsetx>
 							<font>font14</font>
@@ -61,7 +60,7 @@
 							<visible>String.IsEmpty(ListItem.Property(path)) + !String.IsEqual(ListItem.Property(type),group)</visible>
 						</control>
 						<control type="label">
-							<width>950</width>
+							<width>945</width>
 							<height>60</height>
 							<textoffsetx>15</textoffsetx>
 							<font>font14</font>
@@ -71,7 +70,7 @@
 							<visible>!String.IsEmpty(ListItem.Property(path)) | String.IsEqual(ListItem.Property(type),group)</visible>
 						</control>
 						<control type="label">
-							<width>950</width>
+							<width>945</width>
 							<height>60</height>
 							<textoffsetx>15</textoffsetx>
 							<font>font14</font>
@@ -82,7 +81,7 @@
 						</control>
 						<control type="label">
 							<top>60</top>
-							<width>950</width>
+							<width>945</width>
 							<height>30</height>
 							<textoffsetx>15</textoffsetx>
 							<font>font12</font>
@@ -91,16 +90,16 @@
 							<label>$VAR[PickerRowPathVar]</label>
 						</control>
 					</itemlayout>
-					<focusedlayout height="90" width="958" condition="$EXP[IsSkinShortcutsPicker]">
+					<focusedlayout height="90" width="945" condition="$EXP[IsSkinShortcutsPicker]">
 						<control type="group">
 							<animation effect="fade" start="100" end="70" time="300" tween="sine" easing="inout" condition="!Control.HasFocus(3)">Conditional</animation>
 							<control type="image">
-								<width>958</width>
+								<width>945</width>
 								<height>90</height>
 								<texture colordiffuse="$VAR[HighlightBarColor]" border="5">colors/white50.png</texture>
 							</control>
 							<control type="label">
-								<width>950</width>
+								<width>945</width>
 								<height>90</height>
 								<textoffsetx>15</textoffsetx>
 								<font>font14</font>
@@ -110,7 +109,7 @@
 								<visible>String.IsEmpty(ListItem.Property(path)) + !String.IsEqual(ListItem.Property(type),group)</visible>
 							</control>
 							<control type="label">
-								<width>950</width>
+								<width>945</width>
 								<height>60</height>
 								<textoffsetx>15</textoffsetx>
 								<font>font14</font>
@@ -120,7 +119,7 @@
 								<visible>!String.IsEmpty(ListItem.Property(path)) | String.IsEqual(ListItem.Property(type),group)</visible>
 							</control>
 							<control type="label">
-								<width>950</width>
+								<width>945</width>
 								<height>60</height>
 								<textoffsetx>15</textoffsetx>
 								<font>font14</font>
@@ -130,7 +129,7 @@
 							</control>
 							<control type="label">
 								<top>50</top>
-								<width>950</width>
+								<width>945</width>
 								<height>30</height>
 								<textoffsetx>15</textoffsetx>
 								<font>font12</font>
@@ -140,9 +139,9 @@
 							</control>
 						</control>
 					</focusedlayout>
-					<itemlayout height="60" width="950" condition="!$EXP[IsSkinShortcutsPicker]">
+					<itemlayout height="60" width="945" condition="!$EXP[IsSkinShortcutsPicker]">
 						<control type="label">
-							<width>950</width>
+							<width>945</width>
 							<height>60</height>
 							<textoffsetx>15</textoffsetx>
 							<font>font14</font>
@@ -151,7 +150,7 @@
 							<label>$INFO[ListItem.Label]</label>
 						</control>
 						<control type="label">
-							<width>950</width>
+							<width>945</width>
 							<height>60</height>
 							<textoffsetx>15</textoffsetx>
 							<font>font14</font>
@@ -161,16 +160,16 @@
 							<label>$INFO[ListItem.Label2]</label>
 						</control>
 					</itemlayout>
-					<focusedlayout height="60" width="958" condition="!$EXP[IsSkinShortcutsPicker]">
+					<focusedlayout height="60" width="945" condition="!$EXP[IsSkinShortcutsPicker]">
 						<control type="group">
 							<animation effect="fade" start="100" end="70" time="300" tween="sine" easing="inout" condition="!Control.HasFocus(3)">Conditional</animation>
 							<control type="image">
-								<width>958</width>
+								<width>945</width>
 								<height>60</height>
 								<texture colordiffuse="$VAR[HighlightBarColor]" border="5">colors/white50.png</texture>
 							</control>
 							<control type="label">
-								<width>950</width>
+								<width>945</width>
 								<height>60</height>
 								<textoffsetx>15</textoffsetx>
 								<font>font14</font>
@@ -179,7 +178,7 @@
 								<label>$INFO[ListItem.Label]</label>
 							</control>
 							<control type="label">
-								<width>950</width>
+								<width>945</width>
 								<height>60</height>
 								<textoffsetx>15</textoffsetx>
 								<font>font14</font>
@@ -191,9 +190,8 @@
 					</focusedlayout>
 				</control>
 				<control type="list" id="6">
-					<left>1</left>
 					<top>68</top>
-					<width>958</width>
+					<width>945</width>
 					<height>540</height>
 					<onup>6</onup>
 					<ondown>6</ondown>
@@ -201,9 +199,9 @@
 					<onright>60</onright>
 					<pagecontrol>60</pagecontrol>
 					<scrolltime tween="quadratic" easing="out">200</scrolltime>
-					<itemlayout height="90" width="950" condition="$EXP[IsSkinShortcutsPicker]">
+					<itemlayout height="90" width="945" condition="$EXP[IsSkinShortcutsPicker]">
 						<control type="label">
-							<width>950</width>
+							<width>945</width>
 							<height>90</height>
 							<textoffsetx>15</textoffsetx>
 							<font>font14</font>
@@ -213,7 +211,7 @@
 							<visible>String.IsEmpty(ListItem.Property(path)) + !String.IsEqual(ListItem.Property(type),group)</visible>
 						</control>
 						<control type="label">
-							<width>950</width>
+							<width>945</width>
 							<height>60</height>
 							<textoffsetx>15</textoffsetx>
 							<font>font14</font>
@@ -223,7 +221,7 @@
 							<visible>!String.IsEmpty(ListItem.Property(path)) | String.IsEqual(ListItem.Property(type),group)</visible>
 						</control>
 						<control type="label">
-							<width>950</width>
+							<width>945</width>
 							<height>60</height>
 							<textoffsetx>15</textoffsetx>
 							<font>font13</font>
@@ -234,7 +232,7 @@
 						</control>
 						<control type="label">
 							<top>50</top>
-							<width>950</width>
+							<width>945</width>
 							<height>30</height>
 							<textoffsetx>15</textoffsetx>
 							<font>font12</font>
@@ -243,16 +241,16 @@
 							<label>$VAR[PickerRowPathVar]</label>
 						</control>
 					</itemlayout>
-					<focusedlayout height="90" width="958" condition="$EXP[IsSkinShortcutsPicker]">
+					<focusedlayout height="90" width="945" condition="$EXP[IsSkinShortcutsPicker]">
 						<control type="group">
 							<animation effect="fade" start="100" end="70" time="300" tween="sine" easing="inout" condition="!Control.HasFocus(6)">Conditional</animation>
 							<control type="image">
-								<width>958</width>
+								<width>945</width>
 								<height>90</height>
 								<texture colordiffuse="$VAR[HighlightBarColor]" border="5">colors/white50.png</texture>
 							</control>
 							<control type="label">
-								<width>950</width>
+								<width>945</width>
 								<height>90</height>
 								<textoffsetx>15</textoffsetx>
 								<font>font14</font>
@@ -262,7 +260,7 @@
 								<visible>String.IsEmpty(ListItem.Property(path)) + !String.IsEqual(ListItem.Property(type),group)</visible>
 							</control>
 							<control type="label">
-								<width>950</width>
+								<width>945</width>
 								<height>60</height>
 								<textoffsetx>15</textoffsetx>
 								<font>font14</font>
@@ -272,7 +270,7 @@
 								<visible>!String.IsEmpty(ListItem.Property(path)) | String.IsEqual(ListItem.Property(type),group)</visible>
 							</control>
 							<control type="label">
-								<width>950</width>
+								<width>945</width>
 								<height>60</height>
 								<textoffsetx>15</textoffsetx>
 								<font>font13</font>
@@ -282,7 +280,7 @@
 							</control>
 							<control type="label">
 								<top>50</top>
-								<width>950</width>
+								<width>945</width>
 								<height>30</height>
 								<textoffsetx>15</textoffsetx>
 								<font>font12</font>
@@ -292,9 +290,9 @@
 							</control>
 						</control>
 					</focusedlayout>
-					<itemlayout height="60" width="950" condition="!$EXP[IsSkinShortcutsPicker]">
+					<itemlayout height="60" width="945" condition="!$EXP[IsSkinShortcutsPicker]">
 						<control type="label">
-							<width>950</width>
+							<width>945</width>
 							<height>60</height>
 							<font>font14</font>
 							<textoffsetx>15</textoffsetx>
@@ -303,7 +301,7 @@
 							<label>$VAR[DialogSelectLabelVar]</label>
 						</control>
 						<control type="label">
-							<width>950</width>
+							<width>945</width>
 							<height>60</height>
 							<font>font13</font>
 							<textoffsetx>15</textoffsetx>
@@ -313,16 +311,16 @@
 							<label>$VAR[DialogSelectLabel2Var]</label>
 						</control>
 					</itemlayout>
-					<focusedlayout height="60" width="958" condition="!$EXP[IsSkinShortcutsPicker]">
+					<focusedlayout height="60" width="945" condition="!$EXP[IsSkinShortcutsPicker]">
 						<control type="group">
 							<animation effect="fade" start="100" end="70" time="300" tween="sine" easing="inout" condition="!Control.HasFocus(6)">Conditional</animation>
 							<control type="image">
-								<width>958</width>
+								<width>945</width>
 								<height>60</height>
 								<texture colordiffuse="$VAR[HighlightBarColor]" border="5">colors/white50.png</texture>
 							</control>
 							<control type="label">
-								<width>950</width>
+								<width>945</width>
 								<height>60</height>
 								<font>font14</font>
 								<textoffsetx>15</textoffsetx>
@@ -330,7 +328,7 @@
 								<label>$VAR[DialogSelectLabelVar]</label>
 							</control>
 							<control type="label">
-								<width>950</width>
+								<width>945</width>
 								<height>60</height>
 								<font>font13</font>
 								<textoffsetx>15</textoffsetx>
@@ -343,10 +341,11 @@
 				</control>
 			</control>
 			<control type="scrollbar" id="60">
-				<left>951</left>
-				<top>69</top>
-				<width>8</width>
-				<height>540</height>
+				<include content="ScrollbarValues">
+					<param name="left">945</param>
+					<param name="top">68</param>
+					<param name="height">540</param>
+				</include>
 				<onright condition="Control.IsVisible(8)">98</onright>
 				<onright condition="Control.IsVisible(5) + !Control.IsVisible(8)">95</onright>
 				<onright condition="!Control.IsVisible(5)">97</onright>
@@ -354,10 +353,6 @@
 				<onleft condition="Control.IsVisible(6)">6</onleft>
 				<ondown>60</ondown>
 				<onup>60</onup>
-				<texturesliderbackground>colors/black.png</texturesliderbackground>
-				<texturesliderbar>colors/white25.png</texturesliderbar>
-				<texturesliderbarfocus colordiffuse="$VAR[FocusedScrollbarColor]">colors/white.png</texturesliderbarfocus>
-				<showonepage>false</showonepage>
 			</control>
 			<control type="label" id="1">
 				<include>HiddenObject</include>
