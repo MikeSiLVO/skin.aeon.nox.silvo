@@ -533,7 +533,7 @@
 		<include content="BackPanel">
 			<param name="left">-4</param>
 			<param name="top">-4</param>
-			<param name="width">636</param>
+			<param name="width">638</param>
 			<param name="height">558</param>
 		</include>
 		<include content="PanelDivider">
@@ -598,9 +598,8 @@
 	</include>
 	<include name="CustomSelectLayout">
 		<control type="list" id="90100">
-			<left>1</left>
 			<top>68</top>
-			<width>628</width>
+			<width>616</width>
 			<height>480</height>
 			<onup>90100</onup>
 			<ondown>90100</ondown>
@@ -608,9 +607,9 @@
 			<onright>60</onright>
 			<pagecontrol>60</pagecontrol>
 			<scrolltime tween="quadratic" easing="out">200</scrolltime>
-			<itemlayout height="60" width="628">
+			<itemlayout height="60" width="616">
 				<control type="label">
-					<width>628</width>
+					<width>616</width>
 					<height>60</height>
 					<textoffsetx>15</textoffsetx>
 					<font>font14</font>
@@ -618,7 +617,7 @@
 					<label>$INFO[ListItem.Label]</label>
 				</control>
 				<control type="label">
-					<width>628</width>
+					<width>616</width>
 					<height>60</height>
 					<textoffsetx>15</textoffsetx>
 					<font>font14</font>
@@ -627,9 +626,9 @@
 					<label>$INFO[ListItem.Label2]</label>
 				</control>
 			</itemlayout>
-			<focusedlayout height="60" width="628">
+			<focusedlayout height="60" width="616">
 				<control type="image">
-					<width>629</width>
+					<width>616</width>
 					<height>60</height>
 					<texture colordiffuse="$VAR[HighlightBarColor]" border="5">colors/white50.png</texture>
 					<visible>Control.HasFocus(90100)</visible>
@@ -638,7 +637,7 @@
 				<control type="group">
 					<animation effect="fade" start="100" end="70" time="300" tween="sine" easing="inout" condition="!Control.HasFocus(90100)">Conditional</animation>
 					<control type="label">
-						<width>628</width>
+						<width>616</width>
 						<height>60</height>
 						<textoffsetx>15</textoffsetx>
 						<font>font14</font>
@@ -646,7 +645,7 @@
 						<label>$INFO[ListItem.Label]</label>
 					</control>
 					<control type="label">
-						<width>628</width>
+						<width>616</width>
 						<height>60</height>
 						<textoffsetx>15</textoffsetx>
 						<font>font14</font>
@@ -682,18 +681,15 @@
 			</content>
 		</control>
 		<control type="scrollbar" id="60">
-			<left>617</left>
-			<top>69</top>
-			<height>480</height>
-			<width>12</width>
+			<include content="ScrollbarValues">
+				<param name="left">616</param>
+				<param name="top">68</param>
+				<param name="height">480</param>
+			</include>
 			<onleft>90100</onleft>
 			<onright>90100</onright>
 			<ondown>60</ondown>
 			<onup>60</onup>
-			<texturesliderbackground>colors/black.png</texturesliderbackground>
-			<texturesliderbar>colors/white25.png</texturesliderbar>
-			<texturesliderbarfocus colordiffuse="$VAR[FocusedScrollbarColor]">colors/white.png</texturesliderbarfocus>
-			<showonepage>false</showonepage>
 		</control>
 	</include>
 	<include name="CustomGameOSDLayout">
