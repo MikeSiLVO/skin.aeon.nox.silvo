@@ -20,7 +20,7 @@
 		</control>
 		<control type="button" id="7">
 			<description>Default Button</description>
-			<width>1381</width>
+			<width>1387</width>
 			<height>81</height>
 			<font>font15</font>
 			<textoffsetx>30</textoffsetx>
@@ -30,16 +30,16 @@
 		</control>
 		<control type="radiobutton" id="8">
 			<description>Default RadioButton</description>
-			<width>1381</width>
+			<width>1387</width>
 			<height>81</height>
 			<font>font15</font>
 			<textoffsetx>30</textoffsetx>
-			<radioposx>1280</radioposx>
+			<radioposx>1264</radioposx>
 			<texturefocus colordiffuse="$VAR[HighlightBarColor]" border="3">colors/white50.png</texturefocus>
 		</control>
 		<control type="spincontrolex" id="9">
 			<description>Default SpinControlex</description>
-			<width>1381</width>
+			<width>1387</width>
 			<height>81</height>
 			<font>font15</font>
 			<textoffsetx>30</textoffsetx>
@@ -48,7 +48,7 @@
 		</control>
 		<control type="sliderex" id="13">
 			<description>Default Slider</description>
-			<width>1381</width>
+			<width>1387</width>
 			<height>81</height>
 			<font>font15</font>
 			<textoffsetx>30</textoffsetx>
@@ -56,13 +56,13 @@
 		</control>
 		<control type="image" id="11">
 			<top>-2</top>
-			<width>1401</width>
+			<width>1387</width>
 			<height>1</height>
 			<texture colordiffuse="grey4">colors/white.png</texture>
 		</control>
 		<control type="label" id="14">
 			<description>Default Label</description>
-			<width>1381</width>
+			<width>1387</width>
 			<height>81</height>
 			<font>font15</font>
 			<align>center</align>
@@ -88,31 +88,16 @@
 					<top>32</top>
 					<width>356</width>
 					<height>729</height>
-					<onleft>61</onleft>
+					<onleft>SetProperty(MediaMenu,True,Home)</onleft>
+					<onleft>SetFocus(9050)</onleft>
 					<onright>5</onright>
 					<onup>3</onup>
 					<ondown>1111</ondown>
-					<pagecontrol>61</pagecontrol>
-				</control>
-				<control type="scrollbar" id="61">
-					<left>65</left>
-					<top>32</top>
-					<width>14</width>
-					<height>729</height>
-					<onleft>SetProperty(MediaMenu,True,Home)</onleft>
-					<onleft>SetFocus(9050)</onleft>
-					<onright>3</onright>
-					<ondown>61</ondown>
-					<onup>61</onup>
-					<showonepage>false</showonepage>
-					<texturesliderbackground />
-					<texturesliderbar colordiffuse="80FFFFFF" border="1">scrollbar/texturesliderbar2.png</texturesliderbar>
-					<texturesliderbarfocus border="1">scrollbar/texturesliderbar2.png</texturesliderbarfocus>
 				</control>
 				<control type="grouplist" id="5">
 					<left>437</left>
 					<top>32</top>
-					<width>1401</width>
+					<width>1387</width>
 					<height>810</height>
 					<pagecontrol>60</pagecontrol>
 					<onleft>3</onleft>
@@ -121,18 +106,14 @@
 					<ondown>5</ondown>
 				</control>
 				<control type="scrollbar" id="60">
-					<left>1824</left>
-					<top>32</top>
-					<width>14</width>
-					<height>810</height>
+					<include content="ScrollbarValues">
+						<param name="left">1824</param>
+						<param name="top">32</param>
+						<param name="height">810</param>
+					</include>
 					<onleft>5</onleft>
-					<onright>3</onright>
 					<ondown>60</ondown>
 					<onup>60</onup>
-					<showonepage>false</showonepage>
-					<texturesliderbackground />
-					<texturesliderbar />
-					<texturesliderbarfocus colordiffuse="$VAR[FocusedScrollbarColor]">colors/white.png</texturesliderbarfocus>
 				</control>
 				<control type="radiobutton" id="1111">
 					<left>80</left>
