@@ -90,7 +90,7 @@
 				<left>311</left>
 				<top>68</top>
 				<control type="grouplist" id="5">
-					<width>1180</width>
+					<width>1175</width>
 					<height>720</height>
 					<pagecontrol>60</pagecontrol>
 					<onleft>3</onleft>
@@ -101,15 +101,13 @@
 					<scrolltime tween="quadratic" easing="out">300</scrolltime>
 				</control>
 				<control type="scrollbar" id="60">
-					<left>1180</left>
-					<width>8</width>
-					<height>720</height>
-					<texturesliderbackground />
-					<texturesliderbar>colors/white25.png</texturesliderbar>
-					<texturesliderbarfocus colordiffuse="$VAR[FocusedScrollbarColor]">colors/white.png</texturesliderbarfocus>
+					<include content="ScrollbarValues">
+						<param name="left">1175</param>
+						<param name="top">0</param>
+						<param name="height">720</param>
+					</include>
 					<onleft>5</onleft>
 					<onright>95</onright>
-					<showonepage>false</showonepage>
 				</control>
 			</control>
 		</control>
@@ -120,20 +118,20 @@
 		</control>
 		<control type="button" id="7">
 			<description>Default Button</description>
-			<width>1180</width>
+			<width>1175</width>
 		</control>
 		<control type="radiobutton" id="8">
 			<description>Default RadioButton</description>
-			<width>1180</width>
+			<width>1175</width>
 			<textwidth>890</textwidth>
-			<radioposx>1080</radioposx>
+			<radioposx>1067</radioposx>
 		</control>
 		<control type="spincontrolex" id="9">
 			<description>Default spincontrolex</description>
-			<width>1180</width>
+			<width>1175</width>
 		</control>
 		<control type="label" id="14">
-			<width>1180</width>
+			<width>1175</width>
 			<height>100</height>
 			<font>font14</font>
 			<textcolor>$VAR[ThemeLabelColor]</textcolor>
@@ -141,20 +139,20 @@
 			<align>center</align>
 		</control>
 		<control type="edit" id="12">
-			<width>1180</width>
+			<width>1175</width>
 			<textwidth>880</textwidth>
 			<label />
 		</control>
 		<control type="image" id="11">
 			<description>Default Seperator</description>
-			<width>1180</width>
+			<width>1175</width>
 			<height>1</height>
 			<texture colordiffuse="$VAR[ThemeLabelColor]">colors/white.png</texture>
 		</control>
 		<control type="sliderex" id="13">
 			<description>Default Slider</description>
-			<width>1180</width>
-			<textwidth>990</textwidth>
+			<width>1175</width>
+			<textwidth>985</textwidth>
 		</control>
 		<control type="label" id="2">
 			<description>Header Label</description>
