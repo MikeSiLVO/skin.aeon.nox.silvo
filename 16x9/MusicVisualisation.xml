@@ -86,20 +86,20 @@
 				<fadetime>1000</fadetime>
 				<aspectratio>keep</aspectratio>
 				<include>MultiImageTime</include>
-				<imagepath background="true">$VAR[VizBackgroundVar]</imagepath>
+				<imagepath background="true" subpixel="true">$VAR[VizBackgroundVar]</imagepath>
 				<animation effect="fade" start="100" end="20" time="0" condition="![String.IsEqual(Visualisation.Name,waveform) | String.Contains(Visualisation.Name,spectrum) | String.IsEmpty(Visualisation.Name)] + !Skin.HasSetting(HideVisualizationFanart)">Conditional</animation>
 				<visible>!Control.IsVisible(90400) + !Control.IsVisible(90500)</visible>
 			</control>
 			<control type="image" id="90400">
 				<fadetime>1000</fadetime>
 				<aspectratio>keep</aspectratio>
-				<texture background="true">$INFO[Window(Home).Property(SkinInfo.Player.Online.Music.Artist.FanArt)]</texture>
+				<texture background="true" subpixel="true">$INFO[Window(Home).Property(SkinInfo.Player.Online.Music.Artist.FanArt)]</texture>
 				<animation effect="fade" start="100" end="20" time="0" condition="![String.IsEqual(Visualisation.Name,waveform) | String.Contains(Visualisation.Name,spectrum) | String.IsEmpty(Visualisation.Name)] + !Skin.HasSetting(HideVisualizationFanart)">Conditional</animation>
 				<visible>String.IsEqual(Skin.String(Viz.Background),3) + !String.IsEmpty(Window(Home).Property(SkinInfo.Player.Online.Music.Artist.FanArt))</visible>
 			</control>
 			<control type="image" id="90500">
 				<fadetime>1000</fadetime>
-				<texture background="true">$INFO[Window(Home).Property(SkinInfo.Player.BlurredImage)]</texture>
+				<texture background="true" subpixel="true">$INFO[Window(Home).Property(SkinInfo.Player.BlurredImage)]</texture>
 				<animation effect="fade" start="100" end="20" time="0" condition="![String.IsEqual(Visualisation.Name,waveform) | String.Contains(Visualisation.Name,spectrum) | String.IsEmpty(Visualisation.Name)] + !Skin.HasSetting(HideVisualizationFanart)">Conditional</animation>
 				<visible>String.IsEqual(Skin.String(Viz.Background),4) + !Control.IsVisible(90400) + !String.IsEqual(Player.Icon,DefaultAlbumCover.png)</visible>
 			</control>
