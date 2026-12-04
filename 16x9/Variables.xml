@@ -445,6 +445,7 @@
 		<value>$INFO[ListItem.Label]</value>
 	</variable>
 	<variable name="SeekLabelVar">
+		<value condition="Player.WaitingForAudio">$LOCALIZE[31171]</value>
 		<value condition="Player.IsTempo">[COLOR $VAR[ThemeLabelColor]]$LOCALIZE[224]:[/COLOR]$INFO[Player.Playspeed, ]</value>
 		<value condition="!String.IsEmpty(Player.SeekStepSize)">[COLOR $VAR[ThemeLabelColor]]$LOCALIZE[31046][/COLOR]$INFO[Player.SeekStepSize, ]</value>
 		<value condition="Player.Caching + Integer.IsGreater(Player.CacheLevel,5)">$INFO[Player.CacheLevel,$LOCALIZE[15107] ,%]</value>
