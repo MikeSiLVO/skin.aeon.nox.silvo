@@ -7,20 +7,20 @@
 			<include>ViewAnimation</include>
 			<control type="group">
 				<top>-22</top>
-				<animation effect="slide" end="34.5" condition="!Container.Content(episodes) + !Container.Content(videos) + Skin.HasSetting(500.SmallerIcons)">Conditional</animation>
+				<animation effect="slide" end="34.5" condition="$EXP[Icons500SmallLayout]">Conditional</animation>
 				<include content="BackPanel">
 					<param name="left">116</param>
 					<param name="top">175</param>
 					<param name="width">1700</param>
 					<param name="height">728</param>
-					<param name="visible">!Skin.HasSetting(500.SmallerIcons) | Container.Content(episodes) | Container.Content(videos)</param>
+					<param name="visible">!$EXP[Icons500SmallLayout]</param>
 				</include>
 				<include content="BackPanel">
 					<param name="left">116</param>
 					<param name="top">175</param>
 					<param name="width">1620</param>
 					<param name="height">728</param>
-					<param name="visible">Skin.HasSetting(500.SmallerIcons) + !Container.Content(episodes) + !Container.Content(videos)</param>
+					<param name="visible">$EXP[Icons500SmallLayout]</param>
 				</include>
 				<control type="panel" id="500">
 					<left>120</left>
@@ -405,7 +405,7 @@
 					<texturesliderbar>colors/white25.png</texturesliderbar>
 					<texturesliderbarfocus colordiffuse="$VAR[FocusedScrollbarColor]">colors/white.png</texturesliderbarfocus>
 					<showonepage>false</showonepage>
-					<animation effect="slide" end="-80" condition="!Container.Content(episodes) + !Container.Content(videos) + Skin.HasSetting(500.SmallerIcons)">Conditional</animation>
+					<animation effect="slide" end="-80" condition="$EXP[Icons500SmallLayout]">Conditional</animation>
 				</control>
 			</control>
 		</control>
