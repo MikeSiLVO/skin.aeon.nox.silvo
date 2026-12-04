@@ -33,12 +33,12 @@
 					<altlabel></altlabel>
 					<include>ButtonTopbarCommonvalues</include>
 					<usealttexture>Integer.IsEqual(Control.GetLabel(11),100)</usealttexture>
-					<visible>!Player.Passthrough</visible>
+					<visible>!Player.Passthrough | System.GetBool(audiooutput.passthroughvolumecontrol)</visible>
 				</control>
 				<control type="label">
 					<label></label>
 					<include>ButtonTopbarCommonvalues</include>
-					<visible>Player.Passthrough</visible>
+					<visible>Player.Passthrough + !System.GetBool(audiooutput.passthroughvolumecontrol)</visible>
 				</control>
 			</control>
 			<control type="label">
