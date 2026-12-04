@@ -20,7 +20,7 @@
 					<itemlayout height="81" width="630" condition="!String.IsEqual(Window.Property(menuname),buttonmenu)">
 						<control type="group">
 							<visible>!String.IsEqual(Window(Home).Property(skinshortcuts-dialog),widget1) + !String.IsEqual(Window(Home).Property(skinshortcuts-dialog),widget2)</visible>
-							<include>SettingsFadeAnimation</include>
+							<animation effect="fade" time="250">Visible</animation>
 							<control type="label">
 								<width>630</width>
 								<height>81</height>
@@ -63,8 +63,7 @@
 						<control type="image">
 							<width>355</width>
 							<height>81</height>
-							<texture colordiffuse="$VAR[HighlightBarColor]" border="4">colors/white50.png</texture>
-							<animation effect="fade" start="100" end="40" time="300" tween="sine" easing="inout" condition="true">Conditional</animation>
+							<texture colordiffuse="$VAR[HighlightBarColor]" border="4">colors/white25.png</texture>
 							<visible>!String.IsEmpty(Window(Home).Property(skinshortcuts-dialog))</visible>
 						</control>
 						<control type="label">
