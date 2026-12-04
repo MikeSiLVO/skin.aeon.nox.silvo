@@ -1,6 +1,12 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <includes>
 	<variable name="WidgetLabelVar">
+		<value condition="String.IsEqual(Window(Home).Property(skinshortcuts-suffix),.2) + String.IsEqual(Container(212).ListItem.Property(widgetType.2),custom)">$LOCALIZE[31397] $NUMBER[2]</value>
+		<value condition="String.IsEqual(Window(Home).Property(skinshortcuts-suffix),.2)">$INFO[Container(212).ListItem.Property(widgetLabel.2)]</value>
+		<value condition="String.IsEqual(Container(212).ListItem.Property(widgetType),custom)">$LOCALIZE[31397] $NUMBER[1]</value>
+		<value>$INFO[Container(212).ListItem.Property(widgetLabel)]</value>
+	</variable>
+	<variable name="CustomWidgetLabelVar">
 		<value condition="String.IsEqual(Window(Home).Property(skinshortcuts-suffix),.2)">$INFO[Container(212).ListItem.Property(widgetLabel.2)]</value>
 		<value>$INFO[Container(212).ListItem.Property(widgetLabel)]</value>
 	</variable>

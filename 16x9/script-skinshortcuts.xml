@@ -344,6 +344,13 @@
 						<label>$ADDON[script.skinshortcuts 32044]</label>
 						<label2>$VAR[WidgetLabelVar]</label2>
 					</control>
+					<control type="button" id="1005">
+						<description>Set custom widget label</description>
+						<include>SettingsButtonCommonValues</include>
+						<label>$ADDON[script.skinshortcuts 32025]</label>
+						<label2>$VAR[CustomWidgetLabelVar]</label2>
+						<visible>!String.IsEqual(Window(Home).Property(skinshortcuts-suffix),.2) + String.IsEqual(Container(212).ListItem.Property(widgetType),custom) | String.IsEqual(Window(Home).Property(skinshortcuts-suffix),.2) + String.IsEqual(Container(212).ListItem.Property(widgetType.2),custom)</visible>
+					</control>
 					<control type="button" id="1001">
 						<description>Change widget style</description>
 						<include>SettingsButtonCommonValues</include>
@@ -418,7 +425,7 @@
 					<control type="group" id="6002">
 						<width>1401</width>
 						<height>81</height>
-						<visible>!String.IsEqual(Window(Home).Property(skinshortcuts-suffix),.2) + !String.IsEmpty(Container(212).ListItem.Property(widgetPath)) + !String.IsEmpty(Container(212).ListItem.Property(widgetStyle)) | String.IsEqual(Window(Home).Property(skinshortcuts-suffix),.2) + !String.IsEmpty(Container(212).ListItem.Property(widgetPath.2)) + !String.IsEmpty(Container(212).ListItem.Property(widgetStyle.2))</visible>
+						<visible>!String.IsEqual(Window(Home).Property(skinshortcuts-suffix),.2) + !String.IsEmpty(Container(212).ListItem.Property(widgetPath)) + !String.IsEmpty(Container(212).ListItem.Property(widgetStyle)) + !String.IsEqual(Container(212).ListItem.Property(widgetType),custom) | String.IsEqual(Window(Home).Property(skinshortcuts-suffix),.2) + !String.IsEmpty(Container(212).ListItem.Property(widgetPath.2)) + !String.IsEmpty(Container(212).ListItem.Property(widgetStyle.2)) + !String.IsEqual(Container(212).ListItem.Property(widgetType.2),custom)</visible>
 						<control type="button" id="1017">
 							<description>Change widget limit</description>
 							<width>467</width>
