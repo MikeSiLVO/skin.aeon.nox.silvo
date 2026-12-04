@@ -676,6 +676,12 @@
 		<value condition="Skin.HasSetting(coloredflags)">$INFO[ListItem.VideoResolution,overlays/list/colored/,.png]</value>
 		<value>$INFO[ListItem.VideoResolution,overlays/list/,.png]</value>
 	</variable>
+	<variable name="VideoAspectVar">
+		<value condition="Window.IsActive(fullscreenvideo) + !String.IsEmpty(VideoPlayer.ContentAspect)">$INFO[VideoPlayer.ContentAspect]</value>
+		<value condition="Window.IsActive(fullscreenvideo)">$INFO[VideoPlayer.VideoAspect]</value>
+		<value condition="!String.IsEmpty(ListItem.ContentAspect)">$INFO[ListItem.ContentAspect]</value>
+		<value>$INFO[ListItem.VideoAspect]</value>
+	</variable>
 	<variable name="VizArtistInfoVar">
 		<value condition="Skin.HasSetting(Enable.VizInfo)">$LOCALIZE[31106]</value>
 		<value condition="Skin.HasSetting(Enable.VizPersistent)">$LOCALIZE[31107]</value>

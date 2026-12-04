@@ -72,7 +72,7 @@
 			<!-- Aspect Ratio -->
 			<control type="image" id="9511">
 				<include>MediaFlagValues</include>
-				<texture>$VAR[MediaFlagsPathVar]/aspectratio/$INFO[ListItem.VideoAspect,,.png]</texture>
+				<texture>$VAR[MediaFlagsPathVar]/aspectratio/$VAR[VideoAspectVar,,.png]</texture>
 				<visible>![Container.Content(movies) + Skin.HasSetting(DisableFlag_MovieAspect)]</visible>
 				<visible>![Container.Content(episodes) + Skin.HasSetting(DisableFlag_EpisodeAspect)]</visible>
 			</control>

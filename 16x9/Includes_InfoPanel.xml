@@ -738,8 +738,8 @@
 					<control type="image">
 						<width>148</width>
 						<include>MediaFlagValues</include>
-						<texture>$VAR[MediaFlagsPathVar]/aspectratio/$INFO[ListItem.VideoAspect,,.png]</texture>
-						<visible>!String.IsEmpty(ListItem.VideoAspect)</visible>
+						<texture>$VAR[MediaFlagsPathVar]/aspectratio/$VAR[VideoAspectVar,,.png]</texture>
+						<visible>!String.IsEmpty(ListItem.VideoAspect) | !String.IsEmpty(ListItem.ContentAspect)</visible>
 					</control>
 					<control type="image">
 						<width>148</width>
