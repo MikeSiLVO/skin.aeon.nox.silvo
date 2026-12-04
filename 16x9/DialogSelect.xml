@@ -2,7 +2,15 @@
 <window>
 	<defaultcontrol always="true">9000</defaultcontrol>
 	<controls>
-		<include condition="![Window.IsActive(gamestretchmode) | Window.IsActive(gamevideofilter) | Window.IsActive(gamevideorotation) | Window.IsActive(ingamesaves)]">DefaultSelect</include>
+		<include condition="![Window.IsActive(gamestretchmode) | Window.IsActive(gamevideofilter) | Window.IsActive(gamevideorotation) | Window.IsActive(ingamesaves)] + !String.IsEqual(Window(Home).Property(skinshortcuts-picker),view) + !String.IsEqual(Window(Home).Property(skinshortcuts-picker),content) + !String.IsEqual(Window(Home).Property(skinshortcuts-picker),viewmenu)">DefaultSelect</include>
+		<include content="DefaultSelect" condition="String.IsEqual(Window(Home).Property(skinshortcuts-picker),content) | String.IsEqual(Window(Home).Property(skinshortcuts-picker),viewmenu)">
+			<param name="icon_visible">false</param>
+		</include>
+		<include content="DefaultSelect" condition="String.IsEqual(Window(Home).Property(skinshortcuts-picker),view)">
+			<param name="list_width">525</param>
+			<param name="image_left">539</param>
+			<param name="image_width">959</param>
+		</include>
 		<include condition="[Window.IsActive(gamestretchmode) | Window.IsActive(gamevideofilter) | Window.IsActive(gamevideorotation) | Window.IsActive(ingamesaves)]">GameSelect</include>
 		<include>DebugWindow</include>
 	</controls>

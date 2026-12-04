@@ -2,114 +2,82 @@
 <includes>
 	<!-- Built-in-Select -->
 	<include name="DefaultSelect">
-		<include content="DimBackground">
-			<param name="visible">!Window.IsVisible(smartplaylistrule)</param>
-		</include>
-		<control type="group">
-			<include>DialogOpenCloseAnimation</include>
-			<left>210</left>
-			<top>234</top>
-			<animation effect="slide" end="270" condition="!Control.IsVisible(6) | Window.IsVisible(dialogselectsubtitle) | Window.IsVisible(dialogselectvideo) | Window.IsVisible(dialogselectaudio)">Conditional</animation>
-			<include content="DialogPanel">
-				<param name="icon_visible">Control.IsVisible(6)</param>
-				<param name="height">616</param>
-				<param name="header_label">$VAR[DialogSettingsHeaderVar]</param>
-				<param name="buttons_ondown">6</param>
-				<param name="ok_onclick">SendClick(5)</param>
-				<param name="ok_visible">Control.IsVisible(5)</param>
-				<param name="more_onclick">SendClick(8)</param>
-				<param name="more_visible">Control.IsVisible(8)</param>
+		<param name="list_width" default="945" />
+		<param name="image_left" default="959" />
+		<param name="image_width" default="539" />
+		<param name="icon_visible" default="Control.IsVisible(6)" />
+		<definition>
+			<include content="DimBackground">
+				<param name="visible">!Window.IsVisible(smartplaylistrule)</param>
 			</include>
 			<control type="group">
-				<left>959</left>
-				<top>68</top>
-				<visible>Control.IsVisible(6) + !Window.IsVisible(dialogselectsubtitle)</visible>
-				<control type="image">
-					<left>1</left>
-					<top>1</top>
-					<width>539</width>
-					<height>539</height>
-					<fadetime>300</fadetime>
-					<aspectratio>keep</aspectratio>
-					<texture background="true">$VAR[DialogSelectImageVar]</texture>
-				</control>
-				<include content="PanelDivider">
-					<param name="height">540</param>
+				<include>DialogOpenCloseAnimation</include>
+				<left>210</left>
+				<top>234</top>
+				<animation effect="slide" end="270" condition="!$PARAM[icon_visible] | Window.IsVisible(dialogselectsubtitle) | Window.IsVisible(dialogselectvideo) | Window.IsVisible(dialogselectaudio)">Conditional</animation>
+				<include content="DialogPanel">
+					<param name="icon_visible">$PARAM[icon_visible]</param>
+					<param name="height">616</param>
+					<param name="header_label">$VAR[DialogSettingsHeaderVar]</param>
+					<param name="buttons_ondown">6</param>
+					<param name="ok_onclick">SendClick(5)</param>
+					<param name="ok_visible">Control.IsVisible(5)</param>
+					<param name="more_onclick">SendClick(8)</param>
+					<param name="more_visible">Control.IsVisible(8)</param>
 				</include>
-			</control>
-			<control type="group" id="9000">
-				<control type="list" id="3">
+				<control type="label">
+					<left>1090</left>
+					<width>330</width>
+					<height>70</height>
+					<align>right</align>
+					<aligny>center</aligny>
+					<font>font13</font>
+					<textcolor>grey2</textcolor>
+					<shadowcolor>shadow</shadowcolor>
+					<label>$INFO[Container(6).CurrentItem]$INFO[Container(6).NumItems, / ]</label>
+					<visible>String.IsEqual(Window(Home).Property(skinshortcuts-picker),view)</visible>
+				</control>
+				<control type="group">
+					<left>$PARAM[image_left]</left>
 					<top>68</top>
-					<width>945</width>
-					<height>540</height>
-					<onup>3</onup>
-					<ondown>3</ondown>
-					<onleft>90000</onleft>
-					<onright>60</onright>
-					<pagecontrol>60</pagecontrol>
-					<scrolltime tween="quadratic" easing="out">200</scrolltime>
-					<itemlayout height="90" width="945" condition="$EXP[IsSkinShortcutsPicker]">
-						<control type="label">
-							<width>945</width>
-							<height>90</height>
-							<textoffsetx>15</textoffsetx>
-							<font>font14</font>
-							<textcolor>grey2</textcolor>
-							<shadowcolor>shadow</shadowcolor>
-							<label>$INFO[ListItem.Label]</label>
-							<visible>String.IsEmpty(ListItem.Property(path)) + !String.IsEqual(ListItem.Property(type),group)</visible>
-						</control>
-						<control type="label">
-							<width>945</width>
-							<height>60</height>
-							<textoffsetx>15</textoffsetx>
-							<font>font14</font>
-							<textcolor>grey2</textcolor>
-							<shadowcolor>shadow</shadowcolor>
-							<label>$INFO[ListItem.Label]</label>
-							<visible>!String.IsEmpty(ListItem.Property(path)) | String.IsEqual(ListItem.Property(type),group)</visible>
-						</control>
-						<control type="label">
-							<width>945</width>
-							<height>60</height>
-							<textoffsetx>15</textoffsetx>
-							<font>font14</font>
-							<textcolor>grey2</textcolor>
-							<shadowcolor>shadow</shadowcolor>
-							<align>right</align>
-							<label>$INFO[ListItem.Label2]</label>
-						</control>
-						<control type="label">
-							<top>60</top>
-							<width>945</width>
-							<height>30</height>
-							<textoffsetx>15</textoffsetx>
-							<font>font12</font>
-							<textcolor>grey3</textcolor>
-							<shadowcolor>shadow</shadowcolor>
-							<label>$VAR[PickerRowPathVar]</label>
-						</control>
-					</itemlayout>
-					<focusedlayout height="90" width="945" condition="$EXP[IsSkinShortcutsPicker]">
-						<control type="group">
-							<animation effect="fade" start="100" end="70" time="300" tween="sine" easing="inout" condition="!Control.HasFocus(3)">Conditional</animation>
-							<control type="image">
-								<width>945</width>
-								<height>90</height>
-								<texture colordiffuse="$VAR[HighlightBarColor]" border="5">colors/white50.png</texture>
-							</control>
+					<visible>$PARAM[icon_visible] + !Window.IsVisible(dialogselectsubtitle)</visible>
+					<control type="image">
+						<left>1</left>
+						<top>1</top>
+						<width>$PARAM[image_width]</width>
+						<height>539</height>
+						<fadetime>300</fadetime>
+						<aspectratio>keep</aspectratio>
+						<texture background="true">$VAR[DialogSelectImageVar]</texture>
+					</control>
+					<include content="PanelDivider">
+						<param name="height">540</param>
+					</include>
+				</control>
+				<control type="group" id="9000">
+					<control type="list" id="3">
+						<top>68</top>
+						<width>$PARAM[list_width]</width>
+						<height>540</height>
+						<onup>3</onup>
+						<ondown>3</ondown>
+						<onleft>90000</onleft>
+						<onright>60</onright>
+						<pagecontrol>60</pagecontrol>
+						<scrolltime tween="quadratic" easing="out">200</scrolltime>
+						<itemlayout height="90" width="$PARAM[list_width]" condition="$EXP[IsSkinShortcutsPicker]">
 							<control type="label">
-								<width>945</width>
+								<width>$PARAM[list_width]</width>
 								<height>90</height>
 								<textoffsetx>15</textoffsetx>
 								<font>font14</font>
-								<scroll>true</scroll>
+								<textcolor>grey2</textcolor>
 								<shadowcolor>shadow</shadowcolor>
 								<label>$INFO[ListItem.Label]</label>
 								<visible>String.IsEmpty(ListItem.Property(path)) + !String.IsEqual(ListItem.Property(type),group)</visible>
 							</control>
 							<control type="label">
-								<width>945</width>
+								<width>$PARAM[list_width]</width>
 								<height>60</height>
 								<textoffsetx>15</textoffsetx>
 								<font>font14</font>
@@ -119,262 +87,340 @@
 								<visible>!String.IsEmpty(ListItem.Property(path)) | String.IsEqual(ListItem.Property(type),group)</visible>
 							</control>
 							<control type="label">
-								<width>945</width>
+								<width>$PARAM[list_width]</width>
 								<height>60</height>
 								<textoffsetx>15</textoffsetx>
 								<font>font14</font>
-								<align>right</align>
+								<textcolor>grey2</textcolor>
 								<shadowcolor>shadow</shadowcolor>
+								<align>right</align>
 								<label>$INFO[ListItem.Label2]</label>
 							</control>
 							<control type="label">
-								<top>50</top>
-								<width>945</width>
+								<top>60</top>
+								<width>$PARAM[list_width]</width>
 								<height>30</height>
 								<textoffsetx>15</textoffsetx>
 								<font>font12</font>
-								<scroll>true</scroll>
+								<textcolor>grey3</textcolor>
 								<shadowcolor>shadow</shadowcolor>
 								<label>$VAR[PickerRowPathVar]</label>
 							</control>
-						</control>
-					</focusedlayout>
-					<itemlayout height="60" width="945" condition="!$EXP[IsSkinShortcutsPicker]">
-						<control type="label">
-							<width>945</width>
-							<height>60</height>
-							<textoffsetx>15</textoffsetx>
-							<font>font14</font>
-							<textcolor>grey2</textcolor>
-							<shadowcolor>shadow</shadowcolor>
-							<label>$INFO[ListItem.Label]</label>
-						</control>
-						<control type="label">
-							<width>945</width>
-							<height>60</height>
-							<textoffsetx>15</textoffsetx>
-							<font>font14</font>
-							<textcolor>grey2</textcolor>
-							<shadowcolor>shadow</shadowcolor>
-							<align>right</align>
-							<label>$INFO[ListItem.Label2]</label>
-						</control>
-					</itemlayout>
-					<focusedlayout height="60" width="945" condition="!$EXP[IsSkinShortcutsPicker]">
-						<control type="group">
-							<animation effect="fade" start="100" end="70" time="300" tween="sine" easing="inout" condition="!Control.HasFocus(3)">Conditional</animation>
-							<control type="image">
-								<width>945</width>
-								<height>60</height>
-								<texture colordiffuse="$VAR[HighlightBarColor]" border="5">colors/white50.png</texture>
+						</itemlayout>
+						<focusedlayout height="90" width="$PARAM[list_width]" condition="$EXP[IsSkinShortcutsPicker]">
+							<control type="group">
+								<animation effect="fade" start="100" end="70" time="300" tween="sine" easing="inout" condition="!Control.HasFocus(3)">Conditional</animation>
+								<control type="image">
+									<width>$PARAM[list_width]</width>
+									<height>90</height>
+									<texture colordiffuse="$VAR[HighlightBarColor]" border="5">colors/white50.png</texture>
+								</control>
+								<control type="label">
+									<width>$PARAM[list_width]</width>
+									<height>90</height>
+									<textoffsetx>15</textoffsetx>
+									<font>font14</font>
+									<scroll>true</scroll>
+									<shadowcolor>shadow</shadowcolor>
+									<label>$INFO[ListItem.Label]</label>
+									<visible>String.IsEmpty(ListItem.Property(path)) + !String.IsEqual(ListItem.Property(type),group)</visible>
+								</control>
+								<control type="label">
+									<width>$PARAM[list_width]</width>
+									<height>60</height>
+									<textoffsetx>15</textoffsetx>
+									<font>font14</font>
+									<textcolor>grey2</textcolor>
+									<shadowcolor>shadow</shadowcolor>
+									<label>$INFO[ListItem.Label]</label>
+									<visible>!String.IsEmpty(ListItem.Property(path)) | String.IsEqual(ListItem.Property(type),group)</visible>
+								</control>
+								<control type="label">
+									<width>$PARAM[list_width]</width>
+									<height>60</height>
+									<textoffsetx>15</textoffsetx>
+									<font>font14</font>
+									<align>right</align>
+									<shadowcolor>shadow</shadowcolor>
+									<label>$INFO[ListItem.Label2]</label>
+								</control>
+								<control type="label">
+									<top>50</top>
+									<width>$PARAM[list_width]</width>
+									<height>30</height>
+									<textoffsetx>15</textoffsetx>
+									<font>font12</font>
+									<scroll>true</scroll>
+									<shadowcolor>shadow</shadowcolor>
+									<label>$VAR[PickerRowPathVar]</label>
+								</control>
 							</control>
+						</focusedlayout>
+						<itemlayout height="60" width="$PARAM[list_width]" condition="!$EXP[IsSkinShortcutsPicker]">
 							<control type="label">
-								<width>945</width>
+								<width>$PARAM[list_width]</width>
 								<height>60</height>
 								<textoffsetx>15</textoffsetx>
 								<font>font14</font>
-								<scroll>true</scroll>
+								<textcolor>grey2</textcolor>
 								<shadowcolor>shadow</shadowcolor>
 								<label>$INFO[ListItem.Label]</label>
 							</control>
 							<control type="label">
-								<width>945</width>
+								<width>$PARAM[list_width]</width>
 								<height>60</height>
 								<textoffsetx>15</textoffsetx>
 								<font>font14</font>
-								<align>right</align>
+								<textcolor>grey2</textcolor>
 								<shadowcolor>shadow</shadowcolor>
+								<align>right</align>
 								<label>$INFO[ListItem.Label2]</label>
 							</control>
-						</control>
-					</focusedlayout>
-				</control>
-				<control type="list" id="6">
-					<top>68</top>
-					<width>945</width>
-					<height>540</height>
-					<onup>6</onup>
-					<ondown>6</ondown>
-					<onleft>90000</onleft>
-					<onright>60</onright>
-					<pagecontrol>60</pagecontrol>
-					<scrolltime tween="quadratic" easing="out">200</scrolltime>
-					<itemlayout height="90" width="945" condition="$EXP[IsSkinShortcutsPicker]">
-						<control type="label">
-							<width>945</width>
-							<height>90</height>
-							<textoffsetx>15</textoffsetx>
-							<font>font14</font>
-							<textcolor>grey2</textcolor>
-							<shadowcolor>shadow</shadowcolor>
-							<label>$VAR[DialogSelectLabelVar]</label>
-							<visible>String.IsEmpty(ListItem.Property(path)) + !String.IsEqual(ListItem.Property(type),group)</visible>
-						</control>
-						<control type="label">
-							<width>945</width>
-							<height>60</height>
-							<textoffsetx>15</textoffsetx>
-							<font>font14</font>
-							<textcolor>grey2</textcolor>
-							<shadowcolor>shadow</shadowcolor>
-							<label>$VAR[DialogSelectLabelVar]</label>
-							<visible>!String.IsEmpty(ListItem.Property(path)) | String.IsEqual(ListItem.Property(type),group)</visible>
-						</control>
-						<control type="label">
-							<width>945</width>
-							<height>60</height>
-							<textoffsetx>15</textoffsetx>
-							<font>font13</font>
-							<textcolor>grey2</textcolor>
-							<shadowcolor>shadow</shadowcolor>
-							<align>right</align>
-							<label>$VAR[DialogSelectLabel2Var]</label>
-						</control>
-						<control type="label">
-							<top>50</top>
-							<width>945</width>
-							<height>30</height>
-							<textoffsetx>15</textoffsetx>
-							<font>font12</font>
-							<textcolor>grey3</textcolor>
-							<shadowcolor>shadow</shadowcolor>
-							<label>$VAR[PickerRowPathVar]</label>
-						</control>
-					</itemlayout>
-					<focusedlayout height="90" width="945" condition="$EXP[IsSkinShortcutsPicker]">
-						<control type="group">
-							<animation effect="fade" start="100" end="70" time="300" tween="sine" easing="inout" condition="!Control.HasFocus(6)">Conditional</animation>
-							<control type="image">
-								<width>945</width>
-								<height>90</height>
-								<texture colordiffuse="$VAR[HighlightBarColor]" border="5">colors/white50.png</texture>
+						</itemlayout>
+						<focusedlayout height="60" width="$PARAM[list_width]" condition="!$EXP[IsSkinShortcutsPicker]">
+							<control type="group">
+								<animation effect="fade" start="100" end="70" time="300" tween="sine" easing="inout" condition="!Control.HasFocus(3)">Conditional</animation>
+								<control type="image">
+									<width>$PARAM[list_width]</width>
+									<height>60</height>
+									<texture colordiffuse="$VAR[HighlightBarColor]" border="5">colors/white50.png</texture>
+								</control>
+								<control type="label">
+									<width>$PARAM[list_width]</width>
+									<height>60</height>
+									<textoffsetx>15</textoffsetx>
+									<font>font14</font>
+									<scroll>true</scroll>
+									<shadowcolor>shadow</shadowcolor>
+									<label>$INFO[ListItem.Label]</label>
+								</control>
+								<control type="label">
+									<width>$PARAM[list_width]</width>
+									<height>60</height>
+									<textoffsetx>15</textoffsetx>
+									<font>font14</font>
+									<align>right</align>
+									<shadowcolor>shadow</shadowcolor>
+									<label>$INFO[ListItem.Label2]</label>
+								</control>
 							</control>
+						</focusedlayout>
+					</control>
+					<control type="list" id="6">
+						<top>68</top>
+						<width>$PARAM[list_width]</width>
+						<height>540</height>
+						<onup>6</onup>
+						<ondown>6</ondown>
+						<onleft>90000</onleft>
+						<onright>60</onright>
+						<pagecontrol>60</pagecontrol>
+						<scrolltime tween="quadratic" easing="out">200</scrolltime>
+						<itemlayout height="90" width="$PARAM[list_width]" condition="$EXP[IsSkinShortcutsPicker]">
 							<control type="label">
-								<width>945</width>
+								<width>$PARAM[list_width]</width>
 								<height>90</height>
 								<textoffsetx>15</textoffsetx>
 								<font>font14</font>
-								<scroll>true</scroll>
+								<textcolor>grey2</textcolor>
 								<shadowcolor>shadow</shadowcolor>
 								<label>$VAR[DialogSelectLabelVar]</label>
 								<visible>String.IsEmpty(ListItem.Property(path)) + !String.IsEqual(ListItem.Property(type),group)</visible>
 							</control>
 							<control type="label">
-								<width>945</width>
+								<width>$PARAM[list_width]</width>
 								<height>60</height>
 								<textoffsetx>15</textoffsetx>
 								<font>font14</font>
-								<scroll>true</scroll>
+								<textcolor>grey2</textcolor>
 								<shadowcolor>shadow</shadowcolor>
 								<label>$VAR[DialogSelectLabelVar]</label>
 								<visible>!String.IsEmpty(ListItem.Property(path)) | String.IsEqual(ListItem.Property(type),group)</visible>
 							</control>
 							<control type="label">
-								<width>945</width>
+								<width>$PARAM[list_width]</width>
 								<height>60</height>
 								<textoffsetx>15</textoffsetx>
 								<font>font13</font>
-								<align>right</align>
+								<textcolor>grey2</textcolor>
 								<shadowcolor>shadow</shadowcolor>
+								<align>right</align>
 								<label>$VAR[DialogSelectLabel2Var]</label>
 							</control>
 							<control type="label">
 								<top>50</top>
-								<width>945</width>
+								<width>$PARAM[list_width]</width>
 								<height>30</height>
 								<textoffsetx>15</textoffsetx>
 								<font>font12</font>
-								<scroll>true</scroll>
+								<textcolor>grey3</textcolor>
 								<shadowcolor>shadow</shadowcolor>
 								<label>$VAR[PickerRowPathVar]</label>
 							</control>
-						</control>
-					</focusedlayout>
-					<itemlayout height="60" width="945" condition="!$EXP[IsSkinShortcutsPicker]">
-						<control type="label">
-							<width>945</width>
-							<height>60</height>
-							<font>font14</font>
-							<textoffsetx>15</textoffsetx>
-							<textcolor>grey2</textcolor>
-							<shadowcolor>shadow</shadowcolor>
-							<label>$VAR[DialogSelectLabelVar]</label>
-						</control>
-						<control type="label">
-							<width>945</width>
-							<height>60</height>
-							<font>font13</font>
-							<textoffsetx>15</textoffsetx>
-							<textcolor>grey2</textcolor>
-							<shadowcolor>shadow</shadowcolor>
-							<align>right</align>
-							<label>$VAR[DialogSelectLabel2Var]</label>
-						</control>
-					</itemlayout>
-					<focusedlayout height="60" width="945" condition="!$EXP[IsSkinShortcutsPicker]">
-						<control type="group">
-							<animation effect="fade" start="100" end="70" time="300" tween="sine" easing="inout" condition="!Control.HasFocus(6)">Conditional</animation>
-							<control type="image">
-								<width>945</width>
-								<height>60</height>
-								<texture colordiffuse="$VAR[HighlightBarColor]" border="5">colors/white50.png</texture>
+						</itemlayout>
+						<focusedlayout height="90" width="$PARAM[list_width]" condition="$EXP[IsSkinShortcutsPicker]">
+							<control type="group">
+								<animation effect="fade" start="100" end="70" time="300" tween="sine" easing="inout" condition="!Control.HasFocus(6)">Conditional</animation>
+								<control type="image">
+									<width>$PARAM[list_width]</width>
+									<height>90</height>
+									<texture colordiffuse="$VAR[HighlightBarColor]" border="5">colors/white50.png</texture>
+								</control>
+								<control type="label">
+									<width>$PARAM[list_width]</width>
+									<height>90</height>
+									<textoffsetx>15</textoffsetx>
+									<font>font14</font>
+									<scroll>true</scroll>
+									<shadowcolor>shadow</shadowcolor>
+									<label>$VAR[DialogSelectLabelVar]</label>
+									<visible>String.IsEmpty(ListItem.Property(path)) + !String.IsEqual(ListItem.Property(type),group)</visible>
+								</control>
+								<control type="label">
+									<width>$PARAM[list_width]</width>
+									<height>60</height>
+									<textoffsetx>15</textoffsetx>
+									<font>font14</font>
+									<scroll>true</scroll>
+									<shadowcolor>shadow</shadowcolor>
+									<label>$VAR[DialogSelectLabelVar]</label>
+									<visible>!String.IsEmpty(ListItem.Property(path)) | String.IsEqual(ListItem.Property(type),group)</visible>
+								</control>
+								<control type="label">
+									<width>$PARAM[list_width]</width>
+									<height>60</height>
+									<textoffsetx>15</textoffsetx>
+									<font>font13</font>
+									<align>right</align>
+									<shadowcolor>shadow</shadowcolor>
+									<label>$VAR[DialogSelectLabel2Var]</label>
+								</control>
+								<control type="label">
+									<top>50</top>
+									<width>$PARAM[list_width]</width>
+									<height>30</height>
+									<textoffsetx>15</textoffsetx>
+									<font>font12</font>
+									<scroll>true</scroll>
+									<shadowcolor>shadow</shadowcolor>
+									<label>$VAR[PickerRowPathVar]</label>
+								</control>
 							</control>
+						</focusedlayout>
+						<itemlayout height="60" width="$PARAM[list_width]" condition="!$EXP[IsSkinShortcutsPicker]">
 							<control type="label">
-								<width>945</width>
+								<width>$PARAM[list_width]</width>
 								<height>60</height>
 								<font>font14</font>
 								<textoffsetx>15</textoffsetx>
+								<textcolor>grey2</textcolor>
 								<shadowcolor>shadow</shadowcolor>
 								<label>$VAR[DialogSelectLabelVar]</label>
 							</control>
 							<control type="label">
-								<width>945</width>
+								<width>$PARAM[list_width]</width>
 								<height>60</height>
 								<font>font13</font>
 								<textoffsetx>15</textoffsetx>
-								<align>right</align>
+								<textcolor>grey2</textcolor>
 								<shadowcolor>shadow</shadowcolor>
+								<align>right</align>
 								<label>$VAR[DialogSelectLabel2Var]</label>
+								<visible>!String.IsEqual(Window(Home).Property(skinshortcuts-picker),view)</visible>
 							</control>
-						</control>
-					</focusedlayout>
+							<control type="label">
+								<width>$PARAM[list_width]</width>
+								<height>60</height>
+								<textoffsetx>15</textoffsetx>
+								<align>right</align>
+								<font>IconTinyMD</font>
+								<textcolor>grey2</textcolor>
+								<shadowcolor>shadow</shadowcolor>
+								<label>$VAR[ViewSelectMarkerVar]</label>
+								<visible>String.IsEqual(Window(Home).Property(skinshortcuts-picker),view)</visible>
+							</control>
+						</itemlayout>
+						<focusedlayout height="60" width="$PARAM[list_width]" condition="!$EXP[IsSkinShortcutsPicker]">
+							<control type="group">
+								<animation effect="fade" start="100" end="70" time="300" tween="sine" easing="inout" condition="!Control.HasFocus(6)">Conditional</animation>
+								<control type="image">
+									<width>$PARAM[list_width]</width>
+									<height>60</height>
+									<texture colordiffuse="$VAR[HighlightBarColor]" border="5">colors/white50.png</texture>
+								</control>
+								<control type="label">
+									<width>$PARAM[list_width]</width>
+									<height>60</height>
+									<font>font14</font>
+									<textoffsetx>15</textoffsetx>
+									<shadowcolor>shadow</shadowcolor>
+									<label>$VAR[DialogSelectLabelVar]</label>
+								</control>
+								<control type="label">
+									<width>$PARAM[list_width]</width>
+									<height>60</height>
+									<font>font13</font>
+									<textoffsetx>15</textoffsetx>
+									<align>right</align>
+									<shadowcolor>shadow</shadowcolor>
+									<label>$VAR[DialogSelectLabel2Var]</label>
+									<visible>!String.IsEqual(Window(Home).Property(skinshortcuts-picker),view)</visible>
+								</control>
+								<control type="label">
+									<width>$PARAM[list_width]</width>
+									<height>60</height>
+									<textoffsetx>15</textoffsetx>
+									<align>right</align>
+									<font>IconTinyMD</font>
+									<shadowcolor>shadow</shadowcolor>
+									<label>$VAR[ViewSelectMarkerVar]</label>
+									<visible>String.IsEqual(Window(Home).Property(skinshortcuts-picker),view)</visible>
+								</control>
+							</control>
+						</focusedlayout>
+					</control>
+				</control>
+				<control type="scrollbar" id="60">
+					<include content="ScrollbarValues">
+						<param name="left">$PARAM[list_width]</param>
+						<param name="top">68</param>
+						<param name="height">540</param>
+					</include>
+					<onright condition="Control.IsVisible(8)">98</onright>
+					<onright condition="Control.IsVisible(5) + !Control.IsVisible(8)">95</onright>
+					<onright condition="!Control.IsVisible(5)">97</onright>
+					<onleft condition="Control.IsVisible(3)">3</onleft>
+					<onleft condition="Control.IsVisible(6)">6</onleft>
+					<ondown>60</ondown>
+					<onup>60</onup>
+				</control>
+				<control type="label" id="1">
+					<include>HiddenObject</include>
+				</control>
+				<control type="button" id="7">
+					<description>Cancel button</description>
+					<onfocus>SetFocus(97)</onfocus>
+					<include>HiddenObject</include>
+				</control>
+				<control type="button" id="5">
+					<description>Manual button</description>
+					<onfocus>SetFocus(95)</onfocus>
+					<include>HiddenObject</include>
+				</control>
+				<control type="button" id="8">
+					<description>Add/Get More... button</description>
+					<onfocus>SetFocus(98)</onfocus>
+					<include>HiddenObject</include>
+					<visible>!Window.IsActive(script-skinshortcuts.xml)</visible>
 				</control>
 			</control>
-			<control type="scrollbar" id="60">
-				<include content="ScrollbarValues">
-					<param name="left">945</param>
-					<param name="top">68</param>
-					<param name="height">540</param>
-				</include>
-				<onright condition="Control.IsVisible(8)">98</onright>
-				<onright condition="Control.IsVisible(5) + !Control.IsVisible(8)">95</onright>
-				<onright condition="!Control.IsVisible(5)">97</onright>
-				<onleft condition="Control.IsVisible(3)">3</onleft>
-				<onleft condition="Control.IsVisible(6)">6</onleft>
-				<ondown>60</ondown>
-				<onup>60</onup>
-			</control>
-			<control type="label" id="1">
-				<include>HiddenObject</include>
-			</control>
-			<control type="button" id="7">
-				<description>Cancel button</description>
-				<onfocus>SetFocus(97)</onfocus>
-				<include>HiddenObject</include>
-			</control>
-			<control type="button" id="5">
-				<description>Manual button</description>
-				<onfocus>SetFocus(95)</onfocus>
-				<include>HiddenObject</include>
-			</control>
-			<control type="button" id="8">
-				<description>Add/Get More... button</description>
-				<onfocus>SetFocus(98)</onfocus>
-				<include>HiddenObject</include>
-				<visible>!Window.IsActive(script-skinshortcuts.xml)</visible>
-			</control>
-		</control>
+		</definition>
 	</include>
+	<variable name="ViewSelectMarkerVar">
+		<value condition="String.IsEqual(ListItem.Property(default),true) + ListItem.IsSelected"> </value>
+		<value condition="String.IsEqual(ListItem.Property(default),true)"></value>
+		<value condition="ListItem.IsSelected"></value>
+	</variable>
 	<include name="GameSelect">
 		<control type="group">
 			<top>750</top>
