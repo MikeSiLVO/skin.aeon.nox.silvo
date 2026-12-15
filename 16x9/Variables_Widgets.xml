@@ -328,7 +328,9 @@
 	<variable name="HomeWidgetInfoSubTitleVar">
 		<value condition="!String.IsEmpty(Container.ListItem.AddonSummary)">$INFO[Container.ListItem.AddonSummary]</value>
 		<value condition="!String.IsEmpty(Container.ListItem.Property(Label3))">$INFO[Container.ListItem.Label2]</value>
-		<value condition="!String.IsEmpty(Container.ListItem.Property(UnWatchedEpisodes))">$INFO[Container.ListItem.Property(UnWatchedEpisodes),, $LOCALIZE[16101]]</value>
+		<value condition="!Skin.HasSetting(Disable.WidgetUnwatchedCount) + !String.IsEmpty(Container.ListItem.Property(UnWatchedEpisodes))">$INFO[Container.ListItem.Property(UnWatchedEpisodes),, $LOCALIZE[16101]]</value>
+		<value condition="Skin.HasSetting(Disable.WidgetUnwatchedCount) + String.IsEqual(Container.ListItem.DBType,tvshow) + !String.IsEmpty(Container.ListItem.Studio)">$INFO[Container.ListItem.Studio]$INFO[Container.ListItem.Status,  •  ]</value>
+		<value condition="Skin.HasSetting(Disable.WidgetUnwatchedCount) + String.IsEqual(Container.ListItem.DBType,tvshow) + !String.IsEmpty(Container.ListItem.Status)">$INFO[Container.ListItem.Status]</value>
 		<value condition="!String.IsEmpty(Container.ListItem.Tagline)">$INFO[Container.ListItem.Tagline]</value>
 		<value condition="!String.IsEmpty(Container.ListItem.TVShowTitle) + !String.IsEqual(Container.ListItem.Label,Container.ListItem.TVShowTitle)">$INFO[Container.ListItem.TVShowTitle]</value>
 		<value condition="!String.IsEmpty(Container.ListItem.Property(Artist_Mood))">$INFO[Container.ListItem.Property(Artist_Mood)]</value>
