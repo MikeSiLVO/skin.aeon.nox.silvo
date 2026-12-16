@@ -7,7 +7,7 @@
 			<control type="list" id="505">
 				<viewtype label="$LOCALIZE[31314]">wrap</viewtype>
 				<left>72.5</left>
-				<top>335</top>
+				<top>270</top>
 				<width>1830</width>
 				<height>840</height>
 				<onup>SetProperty(MediaMenu,True,Home)</onup>
@@ -91,21 +91,12 @@
 					<include>viewPanelTextbox-ContainerCommons</include>
 				</focusedlayout>
 			</control>
-			<control type="scrollbar" id="50560">
-				<left>72</left>
-				<top>1066</top>
-				<width>1776</width>
-				<height>14</height>
-				<onup>505</onup>
-				<ondown condition="Control.IsVisible(616) + Integer.IsGreaterOrEqual(Container(505).NumPages,5)">616</ondown>
-				<ondown condition="!Integer.IsGreaterOrEqual(Container(505).NumPages,5) | Integer.IsGreaterOrEqual(Container(505).NumPages,5) + !Control.IsVisible(616)">4400</ondown>
-				<texturesliderbackground colordiffuse="1AFFFFFF">colors/white50.png</texturesliderbackground>
-				<texturesliderbar colordiffuse="1AFFFFFF">colors/white.png</texturesliderbar>
-				<texturesliderbarfocus colordiffuse="$VAR[FocusedScrollbarColor]">colors/white.png</texturesliderbarfocus>
-				<showonepage>false</showonepage>
-				<orientation>horizontal</orientation>
-				<animation effect="fade" start="100" end="0" time="500" delay="500" condition="!Control.HasFocus(50560) + !Container.Scrolling">Conditional</animation>
-			</control>
+			<include content="BottomScrollbar">
+				<param name="id">50560</param>
+				<param name="view">505</param>
+				<param name="left">72</param>
+				<param name="width">1776</param>
+			</include>
 		</control>
 	</include>
 	<include name="viewPanelTextbox-ContainerCommons">
