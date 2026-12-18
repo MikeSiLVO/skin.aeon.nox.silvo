@@ -12,8 +12,7 @@
 			<value condition="String.Contains(Container($PROPERTY[id]).ListItem.Filename,webdl) | String.Contains(Container($PROPERTY[id]).ListItem.Filename,web-dl) | String.Contains(Container($PROPERTY[id]).ListItem.Filename,webtv) | String.Contains(Container($PROPERTY[id]).ListItem.Filename,web-tv)">webdl.png</value>
 			<value condition="!String.IsEmpty(Container($PROPERTY[id]).ListItem.VideoResolution)">$INFO[Container($PROPERTY[id]).ListItem.VideoResolution]p.png</value>
 			<value condition="!String.IsEmpty(Container($PROPERTY[id]).ListItem.Property(VideoResolution))">$INFO[Container($PROPERTY[id]).ListItem.Property(VideoResolution)]p.png</value>
-			<value condition="String.IsEmpty(Container($PROPERTY[id]).ListItem.Property(VideoResolution)) + String.IsEmpty(Container($PROPERTY[id]).ListItem.TVShowTitle) + [!String.IsEmpty(Container($PROPERTY[id]).ListItem.Trailer) | String.Contains(Container($PROPERTY[id]).ListItem.FolderPath,extendedinfo)]">trailers.png</value>
-			<value/>
+			<value>plain.png</value>
 		</variable>
 		<variable name="InfoCaseVar" output="HomeWidget$PROPERTY[id]InfoCaseVar">
 			<value condition="String.IsEqual(Skin.String(Widget.CaseInfo),Glass) + String.IsEmpty(Container($PROPERTY[id]).ListItem.Property(Label3)) + String.IsEmpty(Container($PROPERTY[id]).ListItem.ChannelName) + String.IsEmpty(Container($PROPERTY[id]).ListItem.Artist) + String.IsEmpty(Container($PROPERTY[id]).ListItem.AlbumArtist) + String.IsEmpty(Container($PROPERTY[id]).ListItem.AddonName) + !$PROPERTY[widgetsquare]">homewidgets/cases/glass/portrait.png</value>

@@ -223,8 +223,7 @@
 		<value condition="String.Contains(Container.ListItem.Filename,webdl) | String.Contains(Container.ListItem.Filename,web-dl) | String.Contains(Container.ListItem.Filename,webtv) | String.Contains(Container.ListItem.Filename,web-tv)">webdl.png</value>
 		<value condition="!String.IsEmpty(Container.ListItem.VideoResolution)">$INFO[Container.ListItem.VideoResolution]p.png</value>
 		<value condition="!String.IsEmpty(Container.ListItem.Property(VideoResolution))">$INFO[Container.ListItem.Property(VideoResolution)]p.png</value>
-		<value condition="String.IsEmpty(Container.ListItem.Property(VideoResolution)) + String.IsEmpty(Container.ListItem.TVShowTitle) + [!String.IsEmpty(Container.ListItem.Trailer) | String.Contains(Container.ListItem.FolderPath,extendedinfo)]">trailers.png</value>
-		<value />
+		<value>plain.png</value>
 	</variable>
 	<!-- Widget Artwork -->
 	<variable name="HomeWidgetPosterVar">
@@ -261,7 +260,6 @@
 		<value>$INFO[ListItem.Art(fanart)]</value>
 	</variable>
 	<variable name="HomeWidgetFakeDiscArtVar">
-		<value condition="String.IsEqual(Container(9000).ListItem.Property(WidgetType),tvshows)">discart/tvseries.png</value>
 		<value condition="Container.ListItem.IsCollection">discart/set.png</value>
 		<value condition="Container.ListItem.IsStereoscopic">discart/3D.png</value>
 		<value condition="String.Contains(Container.ListItem.Filename,hddvd)">discart/hddvd.png</value>
@@ -269,7 +267,6 @@
 		<value condition="String.Contains(Container.ListItem.Filename,webdl) | String.Contains(Container.ListItem.Filename,web-dl) | String.Contains(Container.ListItem.Filename,webtv) | String.Contains(Container.ListItem.Filename,web-tv)">discart/webdl.png</value>
 		<value condition="!String.IsEmpty(Container.ListItem.VideoResolution)">discart/$INFO[Container.ListItem.VideoResolution]p.png</value>
 		<value condition="!String.IsEmpty(Container.ListItem.Property(VideoResolution))">discart/$INFO[Container.ListItem.Property(VideoResolution)]p.png</value>
-		<value condition="String.IsEmpty(Container.ListItem.Property(VideoResolution)) + String.IsEmpty(Container.ListItem.TVShowTitle) + [!String.IsEmpty(Container.ListItem.Trailer) | String.Contains(Container.ListItem.FolderPath,extendedinfo)]">discart/trailers.png</value>
 		<value />
 	</variable>
 	<variable name="HomeWidgetCharacterArtVar">

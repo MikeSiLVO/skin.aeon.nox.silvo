@@ -148,7 +148,7 @@
 		<value condition="String.Contains(ListItem.Filename,sdtv) | String.Contains(ListItem.Filename,sd tv)">sdtv.png</value>
 		<value condition="String.Contains(ListItem.Filename,webdl) | String.Contains(ListItem.Filename,web-dl) | String.Contains(ListItem.Filename,webtv) | String.Contains(ListItem.Filename,web-tv) | String.Contains(ListItem.Filename,webrip)">webdl.png</value>
 		<value condition="!String.IsEmpty(ListItem.VideoResolution)">$INFO[ListItem.VideoResolution]p.png</value>
-		<value>trailers.png</value>
+		<value>plain.png</value>
 	</variable>
 	<variable name="VideoInfoActorResourceVar">
 		<value condition="Control.HasFocus(50) + !String.IsEqual(ListItem.DBTYPE,set)">$INFO[Container(50).ListItem.Label,resource://resource.images.actorart/,.png]</value>
