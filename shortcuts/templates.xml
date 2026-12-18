@@ -117,6 +117,7 @@
 		<!-- Art type -->
 		<expression name="square">widgetArt=Square Poster | DiscArt | CharacterArt</expression>
 		<expression name="landscape">widgetArt=FanArt | Landscape | ClearArt | ClearLogo | Thumb</expression>
+		<expression name="infoSquare">$EXP[square] | widgetType=system</expression>
 		<!-- Case type -->
 		<expression name="glass">widgetCase=Glass</expression>
 		<expression name="case">widgetCase=Case</expression>
@@ -437,6 +438,18 @@
 			<values condition="suffix=.2" infotop="449" infoslide1="0,-950" infoslide2="0,-697" />
 			<values infotop="90" infoslide1="0,950" infoslide2="0,677" />
 		</preset>
+		<preset name="listInfoLayout">
+			<values condition="$EXP[infoSquare] + widgetStyle~Extended" infoleft="40" infowidthshadow="1890" infoart="InfoSquareContent" infotextleft="330" infotextwidth="1184" />
+			<values condition="$EXP[infoSquare]" infoleft="245" infowidthshadow="1470" infoart="InfoSquareContent" infotextleft="330" infotextwidth="774" />
+			<values condition="widgetStyle~Extended" infoleft="40" infowidthshadow="1890" infoart="InfoPosterContent" infotextleft="225" infotextwidth="1289" />
+			<values infoleft="245" infowidthshadow="1470" infoart="InfoPosterContent" infotextleft="225" infotextwidth="879" />
+		</preset>
+		<preset name="panelInfoLayout">
+			<values condition="$EXP[infoSquare] + widgetStyle~Extended" infoleft="40" infowidthshadow="1890" infoart="InfoSquareContent" infotextleft="330" infotextwidth="1500" />
+			<values condition="$EXP[infoSquare]" infoleft="245" infowidthshadow="1470" infoart="InfoSquareContent" infotextleft="330" infotextwidth="1090" />
+			<values condition="widgetStyle~Extended" infoleft="40" infowidthshadow="1890" infoart="InfoPosterContent" infotextleft="225" infotextwidth="1605" />
+			<values infoleft="245" infowidthshadow="1470" infoart="InfoPosterContent" infotextleft="225" infotextwidth="1195" />
+		</preset>
 	</presets>
 	<!-- PRESETGROUPS -->
 	<presetGroups>
@@ -590,8 +603,7 @@
 		</propertyGroup>
 		<!-- Square info -->
 		<propertyGroup name="squareInfo">
-			<property name="widgetsquare" condition="$EXP[square]">true</property>
-			<property name="widgetsquare" condition="widgetType=system">true</property>
+			<property name="widgetsquare" condition="$EXP[infoSquare]">true</property>
 			<property name="widgetsquare">false</property>
 		</propertyGroup>
 		<!-- Case visibility -->
@@ -761,62 +773,31 @@
 			<property name="panelleft" condition="widgetStyle~Extended">37.5</property>
 			<property name="panelwidth" condition="widgetStyle~Extended">1845</property>
 			<property name="bgwidth" condition="widgetStyle~Extended">1882.5</property>
-			<property name="infowidthshadow" condition="widgetStyle~Extended">1890</property>
-			<property name="infoleft" condition="widgetStyle~Extended">40</property>
 			<property name="labelwidth" condition="widgetStyle~Extended">922</property>
 			<property name="labelleft" condition="widgetStyle~Extended">38</property>
 			<property name="labelright" condition="widgetStyle~Extended">959</property>
-			<property name="infowidth1" condition="widgetStyle~Extended">1605</property>
-			<property name="infowidth2" condition="widgetStyle~Extended">1500</property>
 			<!-- Default Panel dimensions -->
 			<property name="panelleft">242.5</property>
 			<property name="panelwidth">1435</property>
 			<property name="bgwidth">1472.5</property>
-			<property name="infowidthshadow">1470</property>
-			<property name="infoleft">245</property>
 			<property name="labelwidth">710</property>
 			<property name="labelleft">243</property>
 			<property name="labelright">965.5</property>
-			<property name="infowidth1">1195</property>
-			<property name="infowidth2">1090</property>
+		</propertyGroup>
+		<!-- Widget slot -->
+		<propertyGroup name="widgetSlot">
+			<property name="top" condition="suffix=.2">90</property>
+			<property name="top">449</property>
+			<property name="controlgroup" condition="suffix=.2">90020</property>
+			<property name="controlgroup">90010</property>
+			<property name="extravisible" condition="suffix=.2"> + !Window.IsVisible(shutdownmenu) + !Window.IsVisible(numericinput) + !Window.IsVisible(busydialog)</property>
+			<property name="extravisible" />
+			<property name="suffix" condition="suffix=.2">.2</property>
+			<property name="suffix" />
 		</propertyGroup>
 	</propertyGroups>
 	<!-- INCLUDES -->
 	<includes>
-		<include name="panelInfoControls">
-			<control type="group">
-				<visible>Control.HasFocus($PROPERTY[id])</visible>
-				<animation effect="slide" end="$PROPERTY[infoslide1]" condition="!String.IsEqual(Skin.String(MainMenu.Layout),vertical) + Skin.HasSetting(centermainmenu)">Conditional</animation>
-				<animation effect="slide" end="$PROPERTY[infoslide2]" condition="String.IsEqual(Skin.String(MainMenu.Layout),vertical)">Conditional</animation>
-				<top>$PROPERTY[infotop]</top>
-				<left>$PROPERTY[infoleft]</left>
-				<control type="group">
-					<animation effect="fade" end="0">WindowClose</animation>
-					<control type="image">
-						<top>-40</top>
-						<width>$PROPERTY[infowidthshadow]</width>
-						<height>391</height>
-						<texture>homewidgets/list_shadow.png</texture>
-					</control>
-					<skinshortcuts include="InfoPosterGroup" condition="!widgetsquare" />
-					<skinshortcuts include="InfoSquareGroup" condition="widgetsquare" />
-				</control>
-			</control>
-		</include>
-		<include name="InfoPosterGroup">
-			<include>InfoPosterContent</include>
-			<include content="InfoTextContent">
-				<param name="left">225</param>
-				<param name="width">$PROPERTY[infowidth1]</param>
-			</include>
-		</include>
-		<include name="InfoSquareGroup">
-			<include>InfoSquareContent</include>
-			<include content="InfoTextContent">
-				<param name="left">330</param>
-				<param name="width">$PROPERTY[infowidth2]</param>
-			</include>
-		</include>
 		<!-- List widget navigation - widget1 -->
 		<include name="ListNavigation1">
 			<onleft condition="!String.IsEqual(Skin.String(MainMenu.Layout),vertical) + [System.HasMediaDVD | Control.IsVisible(9027)]">9020</onleft>
@@ -881,15 +862,9 @@
 		<!-- Layout positions - Extended List -->
 		<property name="left" condition="$EXP[isExtendedList]">40</property>
 		<property name="panelleft" condition="$EXP[isExtendedList]">1540</property>
-		<property name="infowidthback" condition="$EXP[isExtendedList]">1890</property>
-		<property name="infowidth1" condition="$EXP[isExtendedList]">1289</property>
-		<property name="infowidth2" condition="$EXP[isExtendedList]">1184</property>
 		<!-- Layout positions - List -->
 		<property name="left">245</property>
 		<property name="panelleft">1130</property>
-		<property name="infowidthback">1470</property>
-		<property name="infowidth1">879</property>
-		<property name="infowidth2">774</property>
 		<!-- Artwork variables -->
 		<property name="artwork" condition="widgetArt=Poster | Square Poster">$VAR[HomeWidget$PROPERTY[id]PosterVar]</property>
 		<property name="artwork" condition="widgetArt=FanArt">$VAR[HomeWidget$PROPERTY[id]FanArtVar]</property>
@@ -933,18 +908,7 @@
 		<propertyGroup content="widgetBackground" />
 		<propertyGroup content="widgetBackgroundColor" />
 		<propertyGroup content="squareInfo" />
-		<!-- Widget position -->
-		<property name="top" condition="suffix=.2">90</property>
-		<property name="top">449</property>
-		<!-- Control group for visibility -->
-		<property name="controlgroup" condition="suffix=.2">90020</property>
-		<property name="controlgroup">90010</property>
-		<!-- Extra visibility for widget2 -->
-		<property name="extravisible" condition="suffix=.2"> + !Window.IsVisible(shutdownmenu) + !Window.IsVisible(numericinput) + !Window.IsVisible(busydialog)</property>
-		<property name="extravisible" />
-		<!-- Suffix for property names -->
-		<property name="suffix" condition="suffix=.2">.2</property>
-		<property name="suffix" />
+		<propertyGroup content="widgetSlot" />
 		<!-- Controls -->
 		<controls>
 			<control type="group">
@@ -953,22 +917,6 @@
 				<left>$PROPERTY[left]</left>
 				<control type="group">
 					<visible>Integer.IsGreater(Container($PROPERTY[id]).NumItems,0)</visible>
-					<control type="group">
-						<visible>ControlGroup($PROPERTY[controlgroup]).HasFocus$PROPERTY[extravisible]</visible>
-						<animation effect="slide" end="-410,0" time="320" tween="cubic" easing="inout" condition="String.IsEqual(Skin.String(MainMenu.Layout),vertical) + String.Contains(Container(9000).ListItem.Property(widgetStyle$PROPERTY[suffix]),Extended) + ControlGroup($PROPERTY[controlgroup]).HasFocus">Conditional</animation>
-						<!-- Info -->
-						<control type="group">
-							<animation effect="fade" end="0">WindowClose</animation>
-							<control type="image">
-								<top>-40</top>
-								<width>$PROPERTY[infowidthback]</width>
-								<height>391</height>
-								<texture>homewidgets/list_shadow.png</texture>
-							</control>
-							<skinshortcuts include="InfoPosterGroup" condition="!widgetsquare" />
-							<skinshortcuts include="InfoSquareGroup" condition="widgetsquare" />
-						</control>
-					</control>
 					<control type="group">
 						<left>$PROPERTY[panelleft]</left>
 						<animation effect="slide" end="-410,0" condition="String.IsEqual(Skin.String(MainMenu.Layout),vertical) + String.Contains(Container(9000).ListItem.Property(widgetStyle$PROPERTY[suffix]),Extended)">Conditional</animation>
@@ -1091,8 +1039,6 @@
 		<condition>widgetPath</condition>
 		<!-- Widget properties from menu item -->
 		<propertyGroup content="widgetProps" />
-		<!-- Info panel position -->
-		<preset content="infoPanelPosition" />
 		<!-- Panel layout dimensions -->
 		<propertyGroup content="panelExtendedLayoutDimensions" />
 		<!-- Container height -->
@@ -1134,8 +1080,6 @@
 				<skinshortcuts>visibility</skinshortcuts>
 				<control type="group">
 					<visible>Integer.IsGreater(Container($PROPERTY[id]).NumItems,0)</visible>
-					<!-- Info -->
-					<skinshortcuts include="panelInfoControls" condition="widgetPanelInfo" />
 					<!-- Background/Label -->
 					<control type="group">
 						<top>$PROPERTY[top]</top>
@@ -1228,8 +1172,6 @@
 		<condition>widgetPath</condition>
 		<!-- Widget properties from menu item -->
 		<propertyGroup content="widgetProps" />
-		<!-- Info panel position -->
-		<preset content="infoPanelPosition" />
 		<!-- Panel layout dimensions -->
 		<propertyGroup content="panelExtendedLayoutDimensions" />
 		<!-- Container height -->
@@ -1270,8 +1212,6 @@
 				<skinshortcuts>visibility</skinshortcuts>
 				<control type="group">
 					<visible>Integer.IsGreater(Container($PROPERTY[id]).NumItems,0)</visible>
-					<!-- Info -->
-					<skinshortcuts include="panelInfoControls" condition="widgetPanelInfo" />
 					<!-- Background/Label -->
 					<control type="group">
 						<top>$PROPERTY[top]</top>
@@ -1353,6 +1293,69 @@
 						<content target="$PROPERTY[target]" sortby="$PROPERTY[sortby]" sortorder="$PROPERTY[sort]" limit="$PROPERTY[limit]" browse="never">$PROPERTY[content]</content>
 					</control>
 				</control>
+			</control>
+		</controls>
+	</template>
+	<!-- List widget info -->
+	<template build="true" menu="mainmenu">
+		<output include="widgetinfo1" />
+		<output include="widgetinfo2" suffix=".2" />
+		<condition>widgetStyle=List | Extended List</condition>
+		<condition>widgetPath</condition>
+		<preset content="listInfoLayout" />
+		<propertyGroup content="widgetSlot" />
+		<controls>
+			<control type="group">
+				<top>$PROPERTY[top]</top>
+				<left>$PROPERTY[infoleft]</left>
+				<skinshortcuts>visibility</skinshortcuts>
+				<visible>ControlGroup($PROPERTY[controlgroup]).HasFocus$PROPERTY[extravisible]</visible>
+				<animation effect="slide" end="-410,0" time="320" tween="cubic" easing="inout" condition="String.IsEqual(Skin.String(MainMenu.Layout),vertical) + String.Contains(Container(9000).ListItem.Property(widgetStyle$PROPERTY[suffix]),Extended) + ControlGroup($PROPERTY[controlgroup]).HasFocus">Conditional</animation>
+				<animation effect="fade" end="0">WindowClose</animation>
+				<control type="image">
+					<top>-40</top>
+					<width>$PROPERTY[infowidthshadow]</width>
+					<height>391</height>
+					<texture>homewidgets/list_shadow.png</texture>
+				</control>
+				<include>$PROPERTY[infoart]</include>
+				<include content="InfoTextContent">
+					<param name="left">$PROPERTY[infotextleft]</param>
+					<param name="width">$PROPERTY[infotextwidth]</param>
+				</include>
+			</control>
+		</controls>
+	</template>
+	<!-- Panel widget info -->
+	<template build="true" menu="mainmenu">
+		<output include="widgetinfo1" />
+		<output include="widgetinfo2" suffix=".2" />
+		<condition>widgetStyle=Panel | Extended Panel | Compact Panel | Extended Compact Panel</condition>
+		<condition>widgetPath</condition>
+		<condition>widgetPanelInfo</condition>
+		<preset content="infoPanelPosition" />
+		<preset content="panelInfoLayout" />
+		<propertyGroup content="widgetSlot" />
+		<controls>
+			<control type="group">
+				<top>$PROPERTY[infotop]</top>
+				<left>$PROPERTY[infoleft]</left>
+				<skinshortcuts>visibility</skinshortcuts>
+				<visible>ControlGroup($PROPERTY[controlgroup]).HasFocus</visible>
+				<animation effect="slide" end="$PROPERTY[infoslide1]" condition="!String.IsEqual(Skin.String(MainMenu.Layout),vertical) + Skin.HasSetting(centermainmenu)">Conditional</animation>
+				<animation effect="slide" end="$PROPERTY[infoslide2]" condition="String.IsEqual(Skin.String(MainMenu.Layout),vertical)">Conditional</animation>
+				<animation effect="fade" end="0">WindowClose</animation>
+				<control type="image">
+					<top>-40</top>
+					<width>$PROPERTY[infowidthshadow]</width>
+					<height>391</height>
+					<texture>homewidgets/list_shadow.png</texture>
+				</control>
+				<include>$PROPERTY[infoart]</include>
+				<include content="InfoTextContent">
+					<param name="left">$PROPERTY[infotextleft]</param>
+					<param name="width">$PROPERTY[infotextwidth]</param>
+				</include>
 			</control>
 		</controls>
 	</template>

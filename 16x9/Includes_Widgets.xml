@@ -16,6 +16,7 @@
 			<animation effect="fade" start="100" end="0" condition="!String.IsEmpty(Container(9000).ListItem.Property(widgetHide)) + !ControlGroup(90010).HasFocus">Conditional</animation>
 			<animation effect="fade" start="100" end="0" condition="!String.IsEmpty(Container(9000).ListItem.Property(widgetPanelInfo.2)) + ControlGroup(90020).HasFocus + !String.Contains(Container(9000).ListItem.Property(widgetStyle.2),List)">Conditional</animation>
 			<visible>!String.IsEmpty(Container(9000).ListItem.Property(widgetType))</visible>
+			<include>skinshortcuts-template-widgetinfo1</include>
 			<include>skinshortcuts-template-widget1</include>
 		</control>
 	</include>
@@ -41,6 +42,7 @@
 			<animation effect="fade" start="100" end="0" condition="!String.IsEmpty(Container(9000).ListItem.Property(widgetLiveTV)) + [PVR.HasNonRecordingTimer | PVR.IsRecording] + !ControlGroup(90020).HasFocus">Conditional</animation>
 			<ondown condition="$EXP[CenterMainMenu]">90010</ondown>
 			<visible>!String.IsEmpty(Container(9000).ListItem.Property(widgetType.2))</visible>
+			<include>skinshortcuts-template-widgetinfo2</include>
 			<include>skinshortcuts-template-widget2</include>
 		</control>
 	</include>
