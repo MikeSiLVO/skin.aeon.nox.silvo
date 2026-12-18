@@ -169,6 +169,53 @@
 			<visible>!String.IsEmpty(Skin.String(Widget.CaseInfo))</visible>
 		</control>
 	</include>
+	<include name="InfoWideContent">
+		<control type="image">
+			<width>533</width>
+			<height>300</height>
+			<aspectratio>scale</aspectratio>
+			<fadetime>IconCrossfadeTime</fadetime>
+			<texture diffuse="thumbs/thumb_mask.png" fallback="homewidgets/DefaultMovies_landscape.png" background="true">$VAR[HomeWidgetInfoWideVar]</texture>
+			<animation effect="zoom" end="97.4,95.3" center="auto" condition="$EXP[WidgetInfoCaseGlass] | $EXP[WidgetInfoCaseClear]">Conditional</animation>
+			<animation effect="zoom" end="98.5,97.3" center="auto" condition="$EXP[WidgetInfoCaseCase]">Conditional</animation>
+		</control>
+		<control type="image">
+			<width>533</width>
+			<height>300</height>
+			<fadetime>IconCrossfadeTime</fadetime>
+			<texture>$VAR[HomeWidgetInfoWideCaseVar]</texture>
+		</control>
+	</include>
+	<include name="WidgetInfoPoster">
+		<include>InfoPosterContent</include>
+		<include content="InfoTextContent">
+			<param name="left">225</param>
+			<param name="width">$PARAM[textwidth]</param>
+		</include>
+	</include>
+	<include name="WidgetInfoSquare">
+		<include>InfoSquareContent</include>
+		<include content="InfoTextContent">
+			<param name="left">330</param>
+			<param name="width">$PARAM[textwidth]</param>
+		</include>
+	</include>
+	<include name="WidgetInfoPosterWide">
+		<control type="group">
+			<visible>!$EXP[WidgetInfoNoPoster]</visible>
+			<include content="WidgetInfoPoster">
+				<param name="textwidth">$PARAM[textwidth]</param>
+			</include>
+		</control>
+		<control type="group">
+			<visible>$EXP[WidgetInfoNoPoster]</visible>
+			<include>InfoWideContent</include>
+			<include content="InfoTextContent">
+				<param name="left">558</param>
+				<param name="width">$PARAM[widetextwidth]</param>
+			</include>
+		</control>
+	</include>
 	<!-- List WIDGETS -->
 	<!-- List Artwork -->
 	<include name="ListPortraitArt">

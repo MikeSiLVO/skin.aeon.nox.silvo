@@ -310,6 +310,17 @@
 		<value condition="$EXP[WidgetInfoCaseClear]">homewidgets/cases/clearcase/square/cd.png</value>
 		<value />
 	</variable>
+	<variable name="HomeWidgetInfoWideVar">
+		<value condition="!String.IsEmpty(Container.ListItem.Art(thumb))">$INFO[Container.ListItem.Art(thumb)]</value>
+		<value condition="!String.IsEmpty(Container.ListItem.Icon)">$INFO[Container.ListItem.Icon]</value>
+		<value>$INFO[Container.ListItem.Art(fanart)]</value>
+	</variable>
+	<variable name="HomeWidgetInfoWideCaseVar">
+		<value condition="$EXP[WidgetInfoCaseGlass]">homewidgets/cases/glass/landscape.png</value>
+		<value condition="$EXP[WidgetInfoCaseCase]">homewidgets/cases/default/landscape/$VAR[HomeWidgetCaseVar]</value>
+		<value condition="$EXP[WidgetInfoCaseClear]">homewidgets/cases/clearcase/landscape/$VAR[HomeWidgetCaseVar]</value>
+		<value />
+	</variable>
 	<variable name="HomeWidgetInfoTitleVar">
 		<value condition="!String.IsEmpty(Container.ListItem.AddonName)">$INFO[Container.ListItem.AddonName]</value>
 		<value condition="[!Integer.IsGreater(ListItem.Season,9) + !Integer.IsGreater(ListItem.Episode,9)] + !String.StartsWith(ListItem.Episode,S) + !String.IsEmpty(Container.ListItem.Episode) + !String.IsEqual(ListItem.Label,ListItem.TVShowTitle)">$INFO[Container.ListItem.Season,S0]$INFO[Container.ListItem.Episode,E0] $INFO[Container.ListItem.Title]</value>

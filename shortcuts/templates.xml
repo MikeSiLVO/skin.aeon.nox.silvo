@@ -118,6 +118,7 @@
 		<expression name="square">widgetArt=Square Poster | DiscArt | CharacterArt</expression>
 		<expression name="landscape">widgetArt=FanArt | Landscape | ClearArt | ClearLogo | Thumb</expression>
 		<expression name="infoSquare">$EXP[square] | widgetType=system</expression>
+		<expression name="infoWide">widgetSource=addon | widgetType=musicvideos</expression>
 		<!-- Case type -->
 		<expression name="glass">widgetCase=Glass</expression>
 		<expression name="case">widgetCase=Case</expression>
@@ -439,16 +440,20 @@
 			<values infotop="90" infoslide1="0,950" infoslide2="0,697" />
 		</preset>
 		<preset name="listInfoLayout">
-			<values condition="$EXP[infoSquare] + widgetStyle~Extended" infoleft="40" infowidthshadow="1890" infoart="InfoSquareContent" infotextleft="330" infotextwidth="1184" />
-			<values condition="$EXP[infoSquare]" infoleft="245" infowidthshadow="1470" infoart="InfoSquareContent" infotextleft="330" infotextwidth="774" />
-			<values condition="widgetStyle~Extended" infoleft="40" infowidthshadow="1890" infoart="InfoPosterContent" infotextleft="225" infotextwidth="1289" />
-			<values infoleft="245" infowidthshadow="1470" infoart="InfoPosterContent" infotextleft="225" infotextwidth="879" />
+			<values condition="$EXP[infoSquare] + widgetStyle~Extended" infoleft="40" infowidthshadow="1890" infocontent="WidgetInfoSquare" infotextwidth="1184" infowidetextwidth="" />
+			<values condition="$EXP[infoSquare]" infoleft="245" infowidthshadow="1470" infocontent="WidgetInfoSquare" infotextwidth="774" infowidetextwidth="" />
+			<values condition="$EXP[infoWide] + widgetStyle~Extended" infoleft="40" infowidthshadow="1890" infocontent="WidgetInfoPosterWide" infotextwidth="1289" infowidetextwidth="956" />
+			<values condition="$EXP[infoWide]" infoleft="245" infowidthshadow="1470" infocontent="WidgetInfoPosterWide" infotextwidth="879" infowidetextwidth="546" />
+			<values condition="widgetStyle~Extended" infoleft="40" infowidthshadow="1890" infocontent="WidgetInfoPoster" infotextwidth="1289" infowidetextwidth="" />
+			<values infoleft="245" infowidthshadow="1470" infocontent="WidgetInfoPoster" infotextwidth="879" infowidetextwidth="" />
 		</preset>
 		<preset name="panelInfoLayout">
-			<values condition="$EXP[infoSquare] + widgetStyle~Extended" infoleft="40" infowidthshadow="1890" infoart="InfoSquareContent" infotextleft="330" infotextwidth="1500" />
-			<values condition="$EXP[infoSquare]" infoleft="245" infowidthshadow="1470" infoart="InfoSquareContent" infotextleft="330" infotextwidth="1090" />
-			<values condition="widgetStyle~Extended" infoleft="40" infowidthshadow="1890" infoart="InfoPosterContent" infotextleft="225" infotextwidth="1605" />
-			<values infoleft="245" infowidthshadow="1470" infoart="InfoPosterContent" infotextleft="225" infotextwidth="1195" />
+			<values condition="$EXP[infoSquare] + widgetStyle~Extended" infoleft="40" infowidthshadow="1890" infocontent="WidgetInfoSquare" infotextwidth="1500" infowidetextwidth="" />
+			<values condition="$EXP[infoSquare]" infoleft="245" infowidthshadow="1470" infocontent="WidgetInfoSquare" infotextwidth="1090" infowidetextwidth="" />
+			<values condition="$EXP[infoWide] + widgetStyle~Extended" infoleft="40" infowidthshadow="1890" infocontent="WidgetInfoPosterWide" infotextwidth="1605" infowidetextwidth="1272" />
+			<values condition="$EXP[infoWide]" infoleft="245" infowidthshadow="1470" infocontent="WidgetInfoPosterWide" infotextwidth="1195" infowidetextwidth="862" />
+			<values condition="widgetStyle~Extended" infoleft="40" infowidthshadow="1890" infocontent="WidgetInfoPoster" infotextwidth="1605" infowidetextwidth="" />
+			<values infoleft="245" infowidthshadow="1470" infocontent="WidgetInfoPoster" infotextwidth="1195" infowidetextwidth="" />
 		</preset>
 	</presets>
 	<!-- PRESETGROUPS -->
@@ -1309,10 +1314,9 @@
 					<height>391</height>
 					<texture>homewidgets/list_shadow.png</texture>
 				</control>
-				<include>$PROPERTY[infoart]</include>
-				<include content="InfoTextContent">
-					<param name="left">$PROPERTY[infotextleft]</param>
-					<param name="width">$PROPERTY[infotextwidth]</param>
+				<include content="$PROPERTY[infocontent]">
+					<param name="textwidth">$PROPERTY[infotextwidth]</param>
+					<param name="widetextwidth">$PROPERTY[infowidetextwidth]</param>
 				</include>
 			</control>
 		</controls>
@@ -1342,10 +1346,9 @@
 					<height>391</height>
 					<texture>homewidgets/list_shadow.png</texture>
 				</control>
-				<include>$PROPERTY[infoart]</include>
-				<include content="InfoTextContent">
-					<param name="left">$PROPERTY[infotextleft]</param>
-					<param name="width">$PROPERTY[infotextwidth]</param>
+				<include content="$PROPERTY[infocontent]">
+					<param name="textwidth">$PROPERTY[infotextwidth]</param>
+					<param name="widetextwidth">$PROPERTY[infowidetextwidth]</param>
 				</include>
 			</control>
 		</controls>
