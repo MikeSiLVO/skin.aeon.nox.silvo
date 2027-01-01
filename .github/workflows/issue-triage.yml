@@ -1,0 +1,22 @@
+name: Issue Triage
+
+on:
+  issues:
+    types: [opened, edited]
+  workflow_dispatch:
+    inputs:
+      issue_number:
+        description: 'Issue number to check'
+        required: true
+        type: string
+
+jobs:
+  triage:
+    if: github.repository == 'MikeSiLVO/skin.aeon.nox.silvo'
+    permissions:
+      issues: write
+    uses: MikeSiLVO/workflows/.github/workflows/issue-triage.yml@v2.8.1
+    with:
+      issue_number: ${{ github.event.inputs.issue_number }}
+      require_log: false
+    secrets: inherit
